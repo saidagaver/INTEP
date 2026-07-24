@@ -1,0 +1,96 @@
+# k8s/deployment-worker.yaml — Intelligent National Traffic Enforcement
+# Platform background workers (archive/image processing/etc., see
+# radar_sistemi/app/workers/). Horizontally scalable because jobs are
+# claimed from the durable, DB-backed WorkerJob queue
+# (migrations/0007_durable_worker_queue.sql) — two replicas will not
+# double-process the same job (see workers/base_worker.py claim logic).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intep-worker
+  namespace: intep
+  labels:
+    app.kubernetes.io/name: intep
+    app.kubernetes.io/component: worker
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: intep
+      app.kubernetes.io/component: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: intep
+        app.kubernetes.io/component: worker
+    spec:
+      terminationGracePeriodSeconds: 60  # give in-flight jobs time for graceful shutdown
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: worker
+          image: intep:latest   # <-- replace with your registry/tag before deploying
+          imagePullPolicy: IfNotPresent
+          command: ["python", "scripts/run_worker.py"]
+          envFrom:
+            - configMapRef:
+                name: intep-config
+            - secretRef:
+                name: intep-secrets
+          env:
+            - name: RADAR_DB_PATH
+              value: "/data/unused-sqlite-path.db"  # inert: RADAR_DB_BACKEND=postgres ignores this
+          volumeMounts:
+            - name: archive-storage
+              mountPath: /data/archive_storage
+            - name: log-dir
+              mountPath: /data/logs
+            - name: tmp
+              mountPath: /tmp
+          # The worker does not listen on HTTP, hence an exec-based probe —
+          # scripts/worker_healthcheck.py checks the age of a heartbeat
+          # file that run_worker.py touches whenever all worker threads
+          # report is_alive().
+          livenessProbe:
+            exec:
+              command: ["python", "scripts/worker_healthcheck.py"]
+            initialDelaySeconds: 15
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            exec:
+              command: ["python", "scripts/worker_healthcheck.py"]
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+      volumes:
+        - name: archive-storage
+          persistentVolumeClaim:
+            claimName: intep-archive-storage
+        - name: log-dir
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

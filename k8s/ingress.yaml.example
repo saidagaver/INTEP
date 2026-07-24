@@ -1,0 +1,30 @@
+# k8s/ingress.yaml.example — TEMPLATE. Rename to ingress.yaml and fill in
+# your real hostname/TLS secret once an ingress controller (nginx-ingress,
+# Traefik, cloud LB controller, etc.) and a cert-manager Issuer (or
+# equivalent) exist in the target cluster — both are cluster-admin
+# prerequisites outside this application's manifests.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: intep-app
+  namespace: intep
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"   # <-- adjust/remove if not using cert-manager
+    nginx.ingress.kubernetes.io/rate-limit: "120"
+spec:
+  ingressClassName: nginx   # <-- adjust to your controller
+  tls:
+    - hosts:
+        - radar-api.example.gov.az   # <-- replace with real hostname
+      secretName: intep-tls
+  rules:
+    - host: radar-api.example.gov.az   # <-- replace with real hostname
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: intep-app
+                port:
+                  name: http

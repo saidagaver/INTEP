@@ -1,0 +1,98 @@
+# Intelligent National Traffic Enforcement Platform — PostgreSQL
+# integration-validation OVERLAY (LOCAL DEVELOPMENT AND INTEGRATION
+# VALIDATION ONLY).
+#
+# This is a Docker Compose OVERRIDE file, not a replacement for
+# docker-compose.yml. Running `docker compose up` by itself is COMPLETELY
+# UNCHANGED (SQLite, single host — see that file's own header). This
+# overlay only takes effect when explicitly layered on top of it:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml down -v   # tear down + drop the postgres volume
+#
+# WHAT THIS ADDS (see docs/postgres-migration.md for the full backend
+# writeup — this overlay is what turns that document's "unverified against
+# a real server" status into an actually-runnable validation path):
+#
+#   1. A real `postgres` service (postgres:16-alpine) — not a mock, not an
+#      in-memory fake. `RADAR_DB_BACKEND=postgres` code
+#      (`core/database_postgres.py`, `core/migrator_postgres.py`) runs
+#      against it exactly as it would in a real deployment.
+#   2. `app`/`worker` (already defined in docker-compose.yml) get
+#      RADAR_DB_BACKEND=postgres + RADAR_POSTGRES_DSN pointing at the
+#      `postgres` SERVICE HOSTNAME — Compose's internal DNS resolves
+#      `postgres` to the right container IP on the project's private
+#      bridge network. This is NOT `localhost`/`127.0.0.1` — from inside
+#      the `app`/`worker` containers, the Postgres server is a different
+#      network namespace entirely; only the Compose service name resolves.
+#   3. `depends_on: postgres: condition: service_healthy` on both `app`
+#      and `worker` — Compose will not start them until the `postgres`
+#      healthcheck (`pg_isready`, below) actually reports the server is
+#      ACCEPTING CONNECTIONS, not merely that the container process has
+#      started (a freshly-started Postgres container is not immediately
+#      ready to accept connections — initdb/recovery takes a few seconds).
+#
+# CREDENTIALS: the defaults below (RADAR_POSTGRES_USER/PASSWORD/DB) exist
+# ONLY so this overlay runs with zero setup for local validation — they
+# are NOT production secrets and this Postgres instance is not intended to
+# hold real data (it is only reachable from other containers on this
+# Compose project's private network; the `ports:` mapping below exists
+# purely so you can `psql`/inspect it from the host while validating).
+# Override any of them via `.env` (e.g. `RADAR_POSTGRES_PASSWORD=...`) —
+# see `.env.example`. Never reuse these defaults for anything beyond
+# throwaway local validation.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=${RADAR_POSTGRES_USER:-radar}
+      - POSTGRES_PASSWORD=${RADAR_POSTGRES_PASSWORD:-radar_dev_password_change_me}
+      - POSTGRES_DB=${RADAR_POSTGRES_DB:-radar}
+    ports:
+      # Host-side access for local `psql`/inspection only — `app`/`worker`
+      # never use this mapping, they talk to `postgres:5432` directly over
+      # the Compose network (see module comment above).
+      - "${RADAR_POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - radar_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${RADAR_POSTGRES_USER:-radar} -d ${RADAR_POSTGRES_DB:-radar}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  app:
+    environment:
+      - RADAR_ENV=${RADAR_ENV:-development}
+      - RADAR_DB_BACKEND=postgres
+      - RADAR_POSTGRES_DSN=postgresql://${RADAR_POSTGRES_USER:-radar}:${RADAR_POSTGRES_PASSWORD:-radar_dev_password_change_me}@postgres:5432/${RADAR_POSTGRES_DB:-radar}
+      - RADAR_ARCHIVE_STORAGE_DIR=/data/archive_storage
+      - RADAR_LOG_DIR=/data/logs
+      - RADAR_TOKEN_SIGNING_KEY=${RADAR_TOKEN_SIGNING_KEY}
+      - RADAR_ENCRYPTION_KEY=${RADAR_ENCRYPTION_KEY}
+      - RADAR_EVIDENCE_SIGNING_KEY_PEM=${RADAR_EVIDENCE_SIGNING_KEY_PEM}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    environment:
+      - RADAR_ENV=${RADAR_ENV:-development}
+      - RADAR_DB_BACKEND=postgres
+      - RADAR_POSTGRES_DSN=postgresql://${RADAR_POSTGRES_USER:-radar}:${RADAR_POSTGRES_PASSWORD:-radar_dev_password_change_me}@postgres:5432/${RADAR_POSTGRES_DB:-radar}
+      - RADAR_ARCHIVE_STORAGE_DIR=/data/archive_storage
+      - RADAR_LOG_DIR=/data/logs
+      - RADAR_TOKEN_SIGNING_KEY=${RADAR_TOKEN_SIGNING_KEY}
+      - RADAR_ENCRYPTION_KEY=${RADAR_ENCRYPTION_KEY}
+      - RADAR_EVIDENCE_SIGNING_KEY_PEM=${RADAR_EVIDENCE_SIGNING_KEY_PEM}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      app:
+        condition: service_started
+
+volumes:
+  radar_postgres_data:

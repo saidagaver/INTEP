@@ -1,0 +1,103 @@
+# k8s/deployment-app.yaml — Intelligent National Traffic Enforcement
+# Platform HTTP API (FastAPI/uvicorn), horizontally scalable. Requires
+# RADAR_DB_BACKEND=postgres (set in configmap.yaml) — see k8s/README.md for
+# why SQLite cannot back more than one replica.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intep-app
+  namespace: intep
+  labels:
+    app.kubernetes.io/name: intep
+    app.kubernetes.io/component: app
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: intep
+      app.kubernetes.io/component: app
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: intep
+        app.kubernetes.io/component: app
+    spec:
+      # Rolling updates should spread pods across nodes for real availability.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: intep
+              app.kubernetes.io/component: app
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      containers:
+        - name: app
+          image: intep:latest   # <-- replace with your registry/tag before deploying
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: intep-config
+            - secretRef:
+                name: intep-secrets
+          env:
+            - name: RADAR_DB_PATH
+              value: "/data/unused-sqlite-path.db"  # inert: RADAR_DB_BACKEND=postgres ignores this
+          volumeMounts:
+            - name: archive-storage
+              mountPath: /data/archive_storage
+            - name: log-dir
+              mountPath: /data/logs
+            - name: tmp
+              mountPath: /tmp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+      volumes:
+        - name: archive-storage
+          persistentVolumeClaim:
+            claimName: intep-archive-storage
+        - name: log-dir
+          emptyDir: {}   # app also logs to stdout (core/logger.py) — cluster log
+                         # aggregation (Fluentd/Loki/etc.) should collect that, not this
+        - name: tmp
+          emptyDir: {}

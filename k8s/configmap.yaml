@@ -1,0 +1,51 @@
+# k8s/configmap.yaml — non-secret runtime configuration for the
+# Intelligent National Traffic Enforcement Platform.
+#
+# IMPORTANT (horizontal-scaling constraint, see k8s/README.md and
+# docs/postgres-migration.md): the `app`/`worker` Deployments in this
+# directory are configured for RADAR_DB_BACKEND=postgres. SQLite locking
+# is unreliable over network filesystems, so it CANNOT back more than one
+# replica safely. Multi-replica horizontal scaling in Kubernetes therefore
+# REQUIRES an external PostgreSQL instance (managed service, or a separately
+# deployed Postgres StatefulSet/Helm chart — not included here, out of
+# scope for this application's manifests). RADAR_POSTGRES_DSN is supplied
+# via k8s/secret.yaml.example (a Secret, not this ConfigMap).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: intep-config
+  namespace: intep
+data:
+  RADAR_ENV: "production"
+  RADAR_COUNTRY_CODE: "AZ"
+  RADAR_TIMEZONE: "Asia/Baku"
+
+  RADAR_DB_BACKEND: "postgres"
+  RADAR_DB_POOL_SIZE: "20"
+  RADAR_POSTGRES_STATEMENT_TIMEOUT_MS: "30000"
+
+  RADAR_ARCHIVE_STORAGE_DIR: "/data/archive_storage"
+  RADAR_LOG_DIR: "/data/logs"
+  RADAR_LOG_LEVEL: "INFO"
+
+  RADAR_LOGIN_RATE_LIMIT_PER_IP: "20"
+  RADAR_LOGIN_RATE_LIMIT_WINDOW_MINUTES: "15"
+  RADAR_CAPTCHA_AFTER_ATTEMPTS: "3"
+  RADAR_API_RATE_LIMIT_PER_IP: "120"
+  RADAR_API_RATE_LIMIT_WINDOW_SECONDS: "60"
+
+  RADAR_MAX_LOGIN_ATTEMPT: "5"
+  RADAR_LOCKOUT_MINUTES: "30"
+  RADAR_PASSWORD_EXPIRY_DAYS: "90"
+  RADAR_PASSWORD_HISTORY_SIZE: "5"
+  RADAR_PASSWORD_MIN_LENGTH: "12"
+  RADAR_SESSION_TTL_MINUTES: "30"
+  RADAR_REFRESH_TOKEN_TTL_DAYS: "7"
+  RADAR_SESSION_IDLE_TIMEOUT_MINUTES: "20"
+  RADAR_MAX_CONCURRENT_SESSIONS: "3"
+
+  RADAR_RECORD_RETENTION_DAYS: "90"
+  RADAR_AUDIT_LOG_RETENTION_DAYS: "3650"
+  RADAR_LOGIN_HISTORY_RETENTION_DAYS: "365"
+  RADAR_HEALTH_RETENTION_DAYS: "90"
+  RADAR_STALE_CACHE_MINUTES: "30"

@@ -1,0 +1,84 @@
+# Intelligent National Traffic Enforcement Platform — local
+# development/staging composition.
+#
+# This composition is for LOCAL DEVELOPMENT/DEMO use (FastAPI + SQLite +
+# background workers, SINGLE HOST) — PostgreSQL/Redis services are
+# deliberately NOT included here; this file's DEFAULT behavior remains
+# SQLite.
+#
+# PostgreSQL integration validation: to run against a real, dockerized
+# PostgreSQL server, layer the `docker-compose.postgres.yml` overlay ON
+# TOP of this file (see that file's own header and
+# `docs/postgres-migration.md`) — this does not silently change the
+# behavior of a plain `docker compose up`; it only activates when
+# EXPLICITLY added via `-f`:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+#
+# Running it (default, SQLite):
+#   cp .env.example .env   # then fill in RADAR_TOKEN_SIGNING_KEY/RADAR_ENCRYPTION_KEY/
+#                           # RADAR_EVIDENCE_SIGNING_KEY_PEM
+#   docker compose up --build
+#
+# NOTE (IMPORTANT — scaling boundary): `app`/`worker` SHARE the same
+# SQLite file (via the `radar_data` Docker named volume) — this is valid
+# on a SINGLE HOST (the scenario this compose file is designed for),
+# because a named volume is a local disk bind-mount (POSIX file locking
+# works correctly there). Do not carry this pattern into a MULTI-HOST
+# Docker Swarm/Kubernetes configuration — SQLite locking is UNRELIABLE
+# over network filesystems (NFS, etc.). Genuine horizontal scaling
+# REQUIRES migrating to PostgreSQL (see docs/postgres-migration.md) — for
+# a production/multi-instance deployment, see `k8s/` (Kubernetes
+# manifests, configured with `RADAR_DB_BACKEND=postgres`; see the
+# VALIDATION STATUS section in `k8s/README.md`).
+
+services:
+  app:
+    build: .
+    image: intep:local
+    ports:
+      - "8000:8000"
+    environment:
+      - RADAR_ENV=${RADAR_ENV:-development}
+      - RADAR_DB_PATH=/data/radar_sistemi.db
+      - RADAR_ARCHIVE_STORAGE_DIR=/data/archive_storage
+      - RADAR_LOG_DIR=/data/logs
+      - RADAR_TOKEN_SIGNING_KEY=${RADAR_TOKEN_SIGNING_KEY}
+      - RADAR_ENCRYPTION_KEY=${RADAR_ENCRYPTION_KEY}
+      - RADAR_EVIDENCE_SIGNING_KEY_PEM=${RADAR_EVIDENCE_SIGNING_KEY_PEM}
+    volumes:
+      - radar_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).status == 200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  worker:
+    build: .
+    image: intep:local
+    command: ["python", "scripts/run_worker.py"]
+    environment:
+      - RADAR_ENV=${RADAR_ENV:-development}
+      - RADAR_DB_PATH=/data/radar_sistemi.db
+      - RADAR_ARCHIVE_STORAGE_DIR=/data/archive_storage
+      - RADAR_LOG_DIR=/data/logs
+      - RADAR_TOKEN_SIGNING_KEY=${RADAR_TOKEN_SIGNING_KEY}
+      - RADAR_ENCRYPTION_KEY=${RADAR_ENCRYPTION_KEY}
+      - RADAR_EVIDENCE_SIGNING_KEY_PEM=${RADAR_EVIDENCE_SIGNING_KEY_PEM}
+    volumes:
+      - radar_data:/data
+    depends_on:
+      - app
+    healthcheck:
+      test: ["CMD", "python", "scripts/worker_healthcheck.py"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  radar_data:

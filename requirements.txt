@@ -1,0 +1,57 @@
+# Runtime dependency for encrypting PII fields (email/phone/national ID) —
+# `cryptography` (Fernet: AES-128-CBC+HMAC).
+#
+# This is a deliberate departure from a "stdlib-only" approach: writing your
+# own encryption primitive (the stdlib has no AES implementation) would be a
+# real security risk — using a well-tested, widely audited library is the
+# correct engineering decision here (see docs/security.md §10).
+#
+# The same library is also used by `security/kms_adapter.py:
+# RSASigningAdapter` for real RSA-PSS evidence signing (see
+# docs/evidence-integrity-roadmap.md §4).
+cryptography>=42.0
+
+# IANA timezone database for Python's `zoneinfo`. Needed on operating
+# systems (e.g. Windows) that do not ship IANA timezone data themselves, so
+# that `Asia/Baku`, `Europe/Istanbul`, `Europe/Berlin`, and other IANA
+# timezones resolve correctly.
+tzdata>=2025.1
+
+# ---------------------------------------------------------------------
+# HTTP API layer (see `app/api/`).
+# ---------------------------------------------------------------------
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pydantic>=2.9
+
+# Prometheus scrape endpoint (see `core/metrics.py`,
+# `app/api/routers/metrics.py`) — the official, well-tested Prometheus
+# Python client library, instead of hand-writing the text exposition
+# format (the same engineering rationale as `cryptography` above).
+prometheus-client>=0.20
+
+# Beyond the above, the standard library is sufficient (sqlite3, heapq,
+# dataclasses, datetime, pathlib, hashlib, hmac, re, json, typing,
+# contextvars, queue, threading, shutil, logging). Python 3.9+ is required.
+
+# ---------------------------------------------------------------------
+# PostgreSQL driver — required at runtime because `RADAR_DB_BACKEND=
+# postgres` runs the `app`/`worker` containers directly against a real
+# PostgreSQL server (see docker-compose.postgres.yml and
+# docs/postgres-migration.md); without this driver in the runtime image,
+# `PostgresDatabase.__init__()` fails immediately with
+# `ModuleNotFoundError`.
+# ---------------------------------------------------------------------
+psycopg2-binary>=2.9
+
+# ---------------------------------------------------------------------
+# Recommended for a production deployment, but not yet wired into the
+# codebase (see docs/product/19-known-limitations.md and
+# docs/product/17-customer-integration-responsibilities.md — no code
+# currently depends on these; adding them now without corresponding
+# implementation would be misleading):
+# ---------------------------------------------------------------------
+# alembic>=1.13             # DB migrations (if migrating away from the built-in migrator)
+# kafka-python>=2.0         # a message-broker-based radar event stream, if required at scale
+# redis>=5.0                # a distributed version of PendingCrossingCache, for multi-instance deployments
+# pyotp>=2.9                # (optional) replace the stdlib-only TOTP implementation with pyotp

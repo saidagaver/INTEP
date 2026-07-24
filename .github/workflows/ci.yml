@@ -1,0 +1,118 @@
+name: CI
+
+# Continuous integration for the Intelligent National Traffic Enforcement
+# Platform. This workflow runs on every PR/push: (1) the full pytest suite
+# (see `tests/` — unit/integration/security/concurrency/performance/e2e
+# structure, see `tests/README.md`) with coverage, (2) `ruff` static
+# analysis (see pyproject.toml), (3) `mypy` static type checking as a hard
+# gate (0 errors required — see pyproject.toml's `[tool.mypy]` for the
+# configured strictness level), (4) a Docker build smoke test, and (5) YAML
+# syntax validation of the `k8s/` manifests.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Run tests with coverage
+        run: |
+          pytest tests/ --cov=radar_sistemi.app --cov-report=term-missing --cov-report=xml -v
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-py${{ matrix.python-version }}
+          path: coverage.xml
+        if: always()
+
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: ruff (hard gate — must pass)
+        run: ruff check .
+
+      - name: mypy (hard gate — must pass, 0 errors)
+        run: mypy radar_sistemi/
+
+      - name: schema.sql / migrations sync check
+        run: python scripts/regenerate_schema_sql.py && git diff --exit-code schema.sql || (echo "::error::schema.sql is OUT OF SYNC with migrations/ — run 'python scripts/regenerate_schema_sql.py' and commit the result" && exit 1)
+
+  dependency-review:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image (smoke test — does the image build at all)
+        run: docker build -t intep:ci .
+
+  k8s-manifest-validation:
+    runs-on: ubuntu-latest
+    # NOTE (transparency statement): this ONLY validates YAML syntax
+    # (`yaml.safe_load_all`), not `kubectl apply --dry-run=server` against a
+    # real Kubernetes API server — no live cluster is available in this CI
+    # environment (see `k8s/README.md`).
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate k8s/*.yaml syntax
+        run: |
+          python -c "
+          import yaml, glob, sys
+          ok = True
+          for f in sorted(glob.glob('k8s/*.yaml') + glob.glob('k8s/*.yaml.example')):
+              try:
+                  list(yaml.safe_load_all(open(f, encoding='utf-8')))
+                  print(f'{f}: OK')
+              except Exception as e:
+                  ok = False
+                  print(f'{f}: FAIL - {e}')
+          sys.exit(0 if ok else 1)
+          "

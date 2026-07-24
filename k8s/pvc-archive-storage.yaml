@@ -1,0 +1,26 @@
+# k8s/pvc-archive-storage.yaml — shared evidence/photo storage.
+#
+# HONEST LIMITATION (see k8s/README.md): `core/object_storage.py` only ships
+# `LocalFilesystemObjectStorage` today — there is no S3/MinIO-compatible
+# adapter implemented yet (the `ObjectStorage` ABC is designed so one CAN be
+# added without touching callers, see the module docstring, but it has not
+# been written). For the multi-replica `app`/`worker` Deployments in this
+# directory to see a CONSISTENT evidence archive, this PVC's StorageClass
+# MUST support ReadWriteMany (e.g. AWS EFS via efs-csi-driver, Azure Files,
+# NFS, CephFS). A default cloud StorageClass is almost always ReadWriteOnce
+# block storage and will NOT satisfy this claim — `kubectl apply` will hang
+# in Pending if your cluster lacks an RWX-capable StorageClass. Until an
+# S3ObjectStorage adapter exists, RWX network storage is the only correct
+# option for horizontal scaling; single-replica deployments can use RWO.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: intep-archive-storage
+  namespace: intep
+spec:
+  accessModes:
+    - ReadWriteMany
+  # storageClassName: "efs-sc"   # <-- set to an RWX-capable class in your cluster
+  resources:
+    requests:
+      storage: 200Gi

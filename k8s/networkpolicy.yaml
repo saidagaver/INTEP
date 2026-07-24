@@ -1,0 +1,60 @@
+# k8s/networkpolicy.yaml — default-deny with explicit allow rules.
+# Requires a CNI that enforces NetworkPolicy (Calico, Cilium, etc.) —
+# on a CNI without enforcement (e.g. stock kubenet) these objects are
+# silently no-ops. Verify enforcement in your cluster before relying on this.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: intep
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-app-ingress
+  namespace: intep
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: intep
+      app.kubernetes.io/component: app
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        # Same-namespace traffic (e.g. worker calling app, if ever needed)
+        # plus an ingress-controller namespace. Adjust the namespaceSelector
+        # label below to match your ingress controller's namespace label.
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-dns-and-postgres
+  namespace: intep
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: intep
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - ports:
+        - protocol: TCP
+          port: 5432   # external PostgreSQL — this policy allows egress to
+                        # any destination on 5432; tighten with an `ipBlock`
+                        # once your managed Postgres's stable IP/CIDR is known
+    - ports:
+        - protocol: TCP
+          port: 443    # HTTPS egress (e.g. object storage, external APIs)

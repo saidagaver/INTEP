@@ -1,0 +1,51 @@
+# k8s/hpa.yaml — CPU-based autoscaling for the `app` Deployment.
+#
+# HONEST LIMITATION: this scales on CPU only. The user's stated scale target
+# (1,200+ radars, high-volume ingestion) would ideally also scale on queue
+# backlog (WorkerJob table depth) via a custom-metrics adapter or KEDA
+# (e.g. a `keda.sh/v1alpha1 ScaledObject` polling a SQL query or the
+# `/metrics` endpoint's `radar_worker_dead_letter` / job-count gauges) —
+# that is NOT set up here because it requires a metrics pipeline
+# (Prometheus Adapter or KEDA operator) to be installed in the target
+# cluster, which is a cluster-admin decision out of scope for this
+# application's manifests. CPU-based scaling for `app` (a stateless HTTP
+# API) is a reasonable, self-contained default; queue-depth scaling for
+# `worker` is the natural next step once that pipeline exists.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: intep-app
+  namespace: intep
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: intep-app
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 3
+          periodSeconds: 60

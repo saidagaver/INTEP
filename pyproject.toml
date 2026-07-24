@@ -1,0 +1,63 @@
+[project]
+name = "intelligent-national-traffic-enforcement-platform"
+version = "4.0.0"
+description = "Intelligent National Traffic Enforcement Platform — a centralized radar/camera traffic enforcement, evidence-integrity, and identity-governance platform."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary / All Rights Reserved — Copyright (c) 2024-2026 Abidin Agaverdiyev. See LICENSE and docs/product/licensing/." }
+
+[tool.ruff]
+# Static analysis configuration. `line-length` is intentionally 120 (not
+# the default 88) — this project's comment style favors dense, multi-line
+# technical explanations; 88 would produce thousands of "line-too-long"
+# warnings that drown out real signal.
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+# `E4`/`E7`/`E9`/`F` — ruff's own defaults (pyflakes + core pycodestyle).
+# `B` (flake8-bugbear) is added — it catches real logic defects (mutable
+# default arguments, `except` blocks missing `from`, etc.).
+select = ["E4", "E7", "E9", "F", "B"]
+ignore = [
+    # `validators/vin.py` contains ISO 3779 transliteration/weight tables
+    # that are STATIC and pre-computed to a fixed, equal length (`strict=`
+    # changes nothing here — it would only add ceremony against a
+    # theoretical future mismatch that cannot occur with static data).
+    "B905",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# `ContextData` is `@dataclass(frozen=True)` (immutable by construction) —
+# ruff's "mutable ContextVar default" warning does not apply here (see
+# `core/context.py` itself, the `frozen` keyword).
+"radar_sistemi/app/core/context.py" = ["B039"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's own dependency-injection convention requires writing
+# `Depends(...)`/`Query(...)` as argument DEFAULTS (see `app/api/`) — this
+# differs from the pattern B008 is designed to catch ("a fresh, silently
+# recomputed default on every call"), since FastAPI recognizes and
+# specially processes these particular functions.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]
+
+[tool.mypy]
+# Static type-checking configuration. The codebase is written with type
+# annotations throughout, but was never statically checked until this
+# configuration was introduced. Starting with `strict = true` produced
+# hundreds of pre-existing warnings that drowned out real signal; a more
+# moderate baseline was chosen instead, to be tightened incrementally.
+
+# This target was previously "3.9" (matching the project's actual minimum
+# supported runtime) — modern mypy no longer accepts that target ("must be
+# 3.10 or higher"), and older mypy versions targeting 3.9 fail when they
+# encounter 3.10+ syntax (e.g. `match`/`case`) inside dependencies such as
+# `anyio`. `python_version` is only mypy's own type-checking target — it
+# does not change the project's actual supported runtime (README: "Python
+# 3.9+"), it only reflects what mypy itself can currently verify statically.
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+# `strict`/`disallow_untyped_defs` are not yet enabled — see the note above.
