@@ -3,7 +3,7 @@
 **Product:** Intelligent National Traffic Enforcement Platform
 **Version:** 4.0.0
 **Status:** Stable Production Release
-**Copyright:** (c) 2024-2026 Abidin Agaverdiyev. All Rights Reserved.
+**Copyright:** (c) 2024-2026 Said Agaverdiyev. All Rights Reserved.
 
 This statement summarizes the platform's production readiness based
 strictly on evidence directly reproducible in this repository. It does

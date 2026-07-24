@@ -106,7 +106,7 @@ does not support.
 
 ## Next Step
 
-The licensor is Abidin Agaverdiyev, under a Proprietary / All Rights
+The licensor is Said Agaverdiyev, under a Proprietary / All Rights
 Reserved license model (see [`LICENSE`](../../../LICENSE)). The
 remaining items — `[governing jurisdiction]`, `[pricing]`, and
 `[specific structure selected]` — must still be filled in by the actual

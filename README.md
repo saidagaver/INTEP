@@ -208,7 +208,7 @@ for full detail and how to reproduce each result):
 
 ## License
 
-Copyright (c) 2024-2026 Abidin Agaverdiyev. All Rights Reserved.
+Copyright (c) 2024-2026 Said Agaverdiyev. All Rights Reserved.
 
 This is proprietary software. See [`LICENSE`](LICENSE) for the full
 license text and [`docs/product/licensing/`](docs/product/licensing/)
