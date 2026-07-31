@@ -21,7 +21,7 @@ tzdata>=2025.1
 # HTTP API layer (see `app/api/`).
 # ---------------------------------------------------------------------
 fastapi>=0.115
-uvicorn[standard]>=0.32
+uvicorn[standard]>=0.51.0
 pydantic>=2.9
 
 # Prometheus scrape endpoint (see `core/metrics.py`,
