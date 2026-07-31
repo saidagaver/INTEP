@@ -9,14 +9,14 @@
 #   - `app`    (HTTP API, see app/api/app.py)   -> CMD (default)
 #   - `worker` (background workers)             -> command override in docker-compose
 
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 
 WORKDIR /build
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
-FROM python:3.12-slim AS runtime
+FROM python:3.14-slim AS runtime
 
 # Running as root (the default Docker behavior) would widen the blast
 # radius on the host if the container were ever compromised.
