@@ -15,7 +15,7 @@ cryptography>=42.0
 # systems (e.g. Windows) that do not ship IANA timezone data themselves, so
 # that `Asia/Baku`, `Europe/Istanbul`, `Europe/Berlin`, and other IANA
 # timezones resolve correctly.
-tzdata>=2025.1
+tzdata>=2026.3
 
 # ---------------------------------------------------------------------
 # HTTP API layer (see `app/api/`).
