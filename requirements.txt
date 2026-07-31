@@ -28,7 +28,7 @@ pydantic>=2.9
 # `app/api/routers/metrics.py`) — the official, well-tested Prometheus
 # Python client library, instead of hand-writing the text exposition
 # format (the same engineering rationale as `cryptography` above).
-prometheus-client>=0.20
+prometheus-client>=0.26.0
 
 # Beyond the above, the standard library is sufficient (sqlite3, heapq,
 # dataclasses, datetime, pathlib, hashlib, hmac, re, json, typing,
