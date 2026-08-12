@@ -2,7 +2,7 @@
 the SAME pattern as RadarService, protected by `CAN_MANAGE_CAMERA`."""
 from typing import Optional
 
-from ..exceptions import RadarOfflineException, UnknownRadarException
+from ..exceptions import CameraOfflineException, UnknownCameraException
 from ..models.national_entities import CameraEntity
 from ..security.rbac import require_permission
 from .audit_service import AuditService
@@ -36,13 +36,13 @@ class CameraService:
     def get_or_raise(self, camera_code: str) -> CameraEntity:
         camera = self.camera_repository.get_by_code(camera_code)
         if camera is None:
-            raise UnknownRadarException(camera_code)
+            raise UnknownCameraException(camera_code)
         return camera
 
     def assert_operational(self, camera_code: str) -> CameraEntity:
         camera = self.get_or_raise(camera_code)
         if not camera.is_operational:
-            raise RadarOfflineException(camera_code, camera.status)
+            raise CameraOfflineException(camera_code, camera.status)
         return camera
 
     def log_heartbeat(self, camera_code: str, **health_fields) -> None:

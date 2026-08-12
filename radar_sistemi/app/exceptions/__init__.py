@@ -26,6 +26,9 @@ app/exceptions — v5 (Phase 2 §14): centralized exception hierarchy.
     ├── RadarException
     │   ├── UnknownRadarException
     │   └── RadarOfflineException
+    ├── CameraException
+    │   ├── UnknownCameraException
+    │   └── CameraOfflineException
     ├── FineException
     │   └── NoApplicableLawException
     ├── RouteException
@@ -61,6 +64,8 @@ from .database import (
     TransactionException,
 )
 from .domain import (
+    CameraException,
+    CameraOfflineException,
     EvidenceException,
     EventException,
     FineException,
@@ -73,6 +78,7 @@ from .domain import (
     RadarException,
     RadarOfflineException,
     RouteException,
+    UnknownCameraException,
     UnknownRadarException,
     ValidationException,
     WorkerException,
@@ -90,6 +96,7 @@ __all__ = [
     "ValidationException",
     "OCRException", "LowConfidenceOCRException",
     "RadarException", "UnknownRadarException", "RadarOfflineException",
+    "CameraException", "UnknownCameraException", "CameraOfflineException",
     "FineException", "NoApplicableLawException",
     "RouteException", "NoRouteFoundException",
     "EvidenceException", "IntegrityCheckFailedException",

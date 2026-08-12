@@ -58,6 +58,8 @@ environment-dependent.
 - **[proposal/](proposal/README.md)** — a technical proposal template suitable for adaptation into a customer-facing RFP response.
 - **[licensing/](licensing/README.md)** — commercial licensing structures and rights documentation (template — no legal advice).
 - **[presentation/](presentation/README.md)** — a slide-by-slide company presentation outline.
+- **[commercial/](commercial/README.md)** — sales collateral: technical whitepaper, enterprise brochure, competitive analysis, pricing guide, sales deck, and go-to-market strategy.
+- **[due-diligence/](due-diligence/README.md)** — an independent, evidence-based technical and commercial audit of this platform, including buyer analysis and standalone-product breakdown, written for an acquirer's or investor's diligence team.
 
 ## Related Technical Documentation
 

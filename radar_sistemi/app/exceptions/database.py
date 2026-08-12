@@ -26,7 +26,7 @@ class EntityNotFoundException(RepositoryException):
     default_http_status = 404
 
     def __init__(self, entity_name: str, identifier: object):
-        super().__init__(f"{entity_name} tapılmadı: {identifier!r}",
+        super().__init__(f"{entity_name} not found: {identifier!r}",
                           error_code=self.default_error_code,
                           details={"entity": entity_name, "identifier": str(identifier)})
 
@@ -36,6 +36,6 @@ class DuplicateEntityException(RepositoryException):
     default_http_status = 409
 
     def __init__(self, entity_name: str, identifier: object):
-        super().__init__(f"{entity_name} artıq mövcuddur: {identifier!r}",
+        super().__init__(f"{entity_name} already exists: {identifier!r}",
                           error_code=self.default_error_code,
                           details={"entity": entity_name, "identifier": str(identifier)})

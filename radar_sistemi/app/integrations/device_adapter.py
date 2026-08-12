@@ -120,5 +120,5 @@ ADAPTER_REGISTRY: Dict[str, DeviceAdapter] = {
 def get_adapter(vendor_name: str) -> DeviceAdapter:
     adapter = ADAPTER_REGISTRY.get(vendor_name.upper())
     if adapter is None:
-        raise KeyError(f"Naməlum istehsalçı adapter-i: {vendor_name}")
+        raise KeyError(f"Unknown vendor adapter: {vendor_name}")
     return adapter

@@ -48,7 +48,7 @@ def test_insufficient_samples_returns_stable_with_explanation(drift_ready):
     report = container.ai_drift_service.analyze("test.superadmin", model_id)
     assert report.status == DriftStatus.STABLE
     assert report.sample_count == 5
-    assert "kifayət qədər" in report.message
+    assert "Insufficient reviewed events" in report.message
 
 
 def test_stable_model_reports_stable(drift_ready):
@@ -81,7 +81,7 @@ def test_drifted_model_reports_drift(drift_ready):
     report = container.ai_drift_service.analyze("test.superadmin", model_id, window_size=10)
     assert report.status == DriftStatus.DRIFT
     assert report.confidence_drift >= 0.10 or report.accuracy_drift >= 0.10
-    assert "YENİDƏN qiymətləndirilməsi" in report.message
+    assert "re-evaluation of the model" in report.message
 
 
 def test_warning_level_drift_is_distinguished_from_stable_and_drift(drift_ready):

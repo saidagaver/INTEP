@@ -104,7 +104,7 @@ def retry_on_locked(attempts: Optional[int] = None, backoff_seconds: Optional[fl
                     time.sleep(backoff * attempt)
                     last_exc = exc
             raise TransactionException(
-                f"Verilənlər bazası kilidli qaldı ({max_attempts} cəhddən sonra): {last_exc}"
+                f"Database remained locked (after {max_attempts} attempts): {last_exc}"
             )
         return wrapper
     return decorator
@@ -383,7 +383,7 @@ class Database:
             if not self._lock.acquire(timeout=timeout):
                 db_pool_exhausted_total.inc()
                 raise ConnectionPoolExhaustedException(
-                    f"{timeout}s ərzində paylaşılan :memory: bağlantı sərbəst olmadı"
+                    f"No shared :memory: connection became free within {timeout}s"
                 )
             try:
                 token = self._active_conn.set(shared_conn)
@@ -414,7 +414,7 @@ class Database:
         except queue.Empty as exc:
             db_pool_exhausted_total.inc()
             raise ConnectionPoolExhaustedException(
-                f"{timeout}s ərzində boş bağlantı tapılmadı (pool ölçüsü={self.settings.db_pool_size})"
+                f"No free connection found within {timeout}s (pool size={self.settings.db_pool_size})"
             ) from exc
         token = self._active_conn.set(conn)
         try:
@@ -513,7 +513,7 @@ class Database:
         gate = self._writer_gate
         if gate is not None and not gate.acquire(timeout=timeout):
             raise ConnectionPoolExhaustedException(
-                f"{timeout}s ərzində yazı (write) növbəsində sərbəst yer olmadı "
+                f"No free slot in the write queue within {timeout}s "
                 f"(db_max_concurrent_writers={self.settings.db_max_concurrent_writers})"
             )
         try:
@@ -525,7 +525,7 @@ class Database:
                     except sqlite3.Error as exc:
                         if "locked" not in str(exc).lower() or attempt == max_attempts:
                             raise TransactionException(
-                                f"Verilənlər bazası kilidli qaldı ({max_attempts} cəhddən sonra): {exc}"
+                                f"Database remained locked (after {max_attempts} attempts): {exc}"
                             ) from exc
                         time.sleep(backoff * attempt)
                 try:
@@ -560,8 +560,8 @@ class Database:
                         and "no transaction is active" in str(exc).lower()
                     ):
                         raise TransactionException(
-                            "Tranzaksiya yüksək konkurrensiya altında SQLite tərəfindən "
-                            f"gözlənilmədən bağlanıb (COMMIT/ROLLBACK uğursuz oldu): {exc}"
+                            "Transaction was unexpectedly closed by SQLite under high "
+                            f"concurrency (COMMIT/ROLLBACK failed): {exc}"
                         ) from exc
                     raise
         finally:

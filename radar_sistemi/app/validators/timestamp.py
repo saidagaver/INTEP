@@ -16,16 +16,16 @@ def validate_timestamp(value) -> datetime:
         try:
             dt = datetime.fromisoformat(value)
         except ValueError as exc:
-            raise ValidationException("timestamp", "ISO8601 formatında deyil", value) from exc
+            raise ValidationException("timestamp", "not in ISO8601 format", value) from exc
     elif isinstance(value, datetime):
         dt = value
     else:
-        raise ValidationException("timestamp", f"dəstəklənməyən tip: {type(value)}", value)
+        raise ValidationException("timestamp", f"unsupported type: {type(value)}", value)
 
     if dt.tzinfo is None:
-        raise ValidationException("timestamp", "timezone-aware olmalıdır (naiv datetime qəbul edilmir)", str(value))
+        raise ValidationException("timestamp", "must be timezone-aware (naive datetime not accepted)", str(value))
 
     if dt > now_azt() + _MAX_FUTURE_SKEW:
-        raise ValidationException("timestamp", "gələcəkdə (indiki vaxtdan çox irəlidə)dir", str(value))
+        raise ValidationException("timestamp", "is in the future (too far ahead of the current time)", str(value))
 
     return dt

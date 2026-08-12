@@ -100,7 +100,7 @@ class BackgroundWorker:
         job payload) is needed to convert the JSON recovered from the DB
         back into an object."""
         if db is not None and job_class is None:
-            raise ValueError("`db` verilibsə `job_class` da verilməlidir (DB-dən bərpa üçün payload tipi)")
+            raise ValueError("`job_class` must be provided when `db` is provided (payload type for DB recovery)")
         self.name = name
         self.job_handler = job_handler
         self.max_attempts = max_attempts
@@ -147,7 +147,7 @@ class BackgroundWorker:
         self._stop_event.clear()
         self._thread = threading.Thread(target=self._run, name=f"worker-{self.name}", daemon=True)
         self._thread.start()
-        logger.info(f"Worker başladıldı: {self.name}")
+        logger.info(f"Worker started: {self.name}")
 
     def stop(self, timeout: float = 5.0) -> None:
         """NOTE: waits until the job CURRENTLY EXECUTING (if any)
@@ -159,7 +159,7 @@ class BackgroundWorker:
         self._stop_event.set()
         if self._thread:
             self._thread.join(timeout=timeout)
-        logger.info(f"Worker dayandırıldı: {self.name}")
+        logger.info(f"Worker stopped: {self.name}")
 
     def is_alive(self) -> bool:
         """For monitoring/health-check: is the worker thread ACTUALLY
@@ -176,7 +176,7 @@ class BackgroundWorker:
                 # — this is an unexpected problem in the loop ITSELF.
                 # Previously such an error would SILENTLY KILL the
                 # THREAD; now it is logged and the loop CONTINUES.
-                logger.exception(f"Worker '{self.name}' run-loop-unda gözlənilməz xəta: {exc}")
+                logger.exception(f"Worker '{self.name}' unexpected error in run-loop: {exc}")
 
     def _process_one(self) -> None:
         try:
@@ -190,8 +190,8 @@ class BackgroundWorker:
             if queued_job.attempts < self.max_attempts:
                 backoff = min(self.retry_backoff_base_seconds * (2 ** (queued_job.attempts - 1)), 2.0)
                 logger.warning(
-                    f"Worker '{self.name}' job cəhdi {queued_job.attempts}/{self.max_attempts} "
-                    f"uğursuz, {backoff:.2f}s sonra YENİDƏN növbəyə qoyulur: {exc}"
+                    f"Worker '{self.name}' job attempt {queued_job.attempts}/{self.max_attempts} "
+                    f"failed, re-queuing in {backoff:.2f}s: {exc}"
                 )
                 if self.db is not None and queued_job.db_id is not None:
                     self._db_mark_pending(queued_job.db_id, queued_job.attempts, str(exc))
@@ -207,8 +207,8 @@ class BackgroundWorker:
                 _record_worker_metric(self.name, "retried")
             else:
                 logger.exception(
-                    f"Worker '{self.name}' job DEAD-LETTER-ə düşdü "
-                    f"({self.max_attempts} cəhddən sonra): {exc}"
+                    f"Worker '{self.name}' job moved to DEAD-LETTER "
+                    f"(after {self.max_attempts} attempts): {exc}"
                 )
                 if self.db is not None and queued_job.db_id is not None:
                     self._db_mark_dead_letter(queued_job.db_id, queued_job.attempts, str(exc))
@@ -367,6 +367,6 @@ class BackgroundWorker:
             recovered += 1
         if recovered:
             logger.info(
-                f"Worker '{self.name}': {recovered} tamamlanmamış job DB-dən BƏRPA edildi "
-                f"(proses restart-ından sonra)"
+                f"Worker '{self.name}': {recovered} incomplete job(s) RECOVERED from the DB "
+                f"(after a process restart)"
             )

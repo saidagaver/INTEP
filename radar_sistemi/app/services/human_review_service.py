@@ -42,7 +42,7 @@ class FourEyesViolationException(AppException):
     default_http_status = 409
 
     def __init__(self):
-        super().__init__("Supervisor operator ilə EYNİ şəxs ola bilməz (Separation of Duties)")
+        super().__init__("Supervisor cannot be the SAME person as the operator (Separation of Duties)")
 
 
 class HumanReviewService:
@@ -57,7 +57,7 @@ class HumanReviewService:
     def record_operator_decision(self, actor_username: str, event_id: int, decision: str,
                                   notes: str = "") -> None:
         if decision not in ("APPROVED", "REJECTED"):
-            raise ValueError("decision 'APPROVED' və ya 'REJECTED' olmalıdır")
+            raise ValueError("decision must be 'APPROVED' or 'REJECTED'")
 
         event = self.cv_repository.get_by_id(event_id)
         self.cv_repository.record_review_decision(event_id, actor_username, decision)
@@ -97,7 +97,7 @@ class HumanReviewService:
         law_code = EVENT_TYPE_TO_LAW_CODE.get(event.event_type)
         occurred_at = datetime.fromisoformat(event.detected_at)
         violation_id = self.fine_service.create_violation(
-            plate=event.plate_candidate or "NAMƏLUM", violation_type=event.event_type.lower(),
+            plate=event.plate_candidate or "UNKNOWN", violation_type=event.event_type.lower(),
             radar_from=None, radar_to=None, distance_km=None, duration_sec=None,
             measured_speed=None, limit_used=None, law_code=law_code, photo_path=None,
             occurred_at=occurred_at,

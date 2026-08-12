@@ -38,9 +38,9 @@ def require_permission(permission_name: str) -> Callable[[F], _PermissionGuarded
             authz = getattr(self, "authorization_service", None)
             if authz is None:
                 raise RuntimeError(
-                    f"{self.__class__.__name__}.authorization_service verilməyib — "
-                    f"@require_permission istifadə edən servis DI vasitəsilə "
-                    f"AuthorizationService almalıdır"
+                    f"{self.__class__.__name__}.authorization_service is not set — "
+                    f"a service using @require_permission must obtain "
+                    f"AuthorizationService via DI"
                 )
             authz.check_permission(actor_username, permission_name)
             return func(self, actor_username, *args, **kwargs)

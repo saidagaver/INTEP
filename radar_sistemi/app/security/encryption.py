@@ -48,4 +48,4 @@ def decrypt_field(ciphertext: Optional[str]) -> Optional[str]:
     try:
         return _fernet().decrypt(ciphertext.encode("ascii")).decode("utf-8")
     except InvalidToken as exc:
-        raise DecryptionError("Deşifrə uğursuz oldu — açar dəyişib və ya data korlanıb") from exc
+        raise DecryptionError("Decryption failed — the key may have changed or the data may be corrupted") from exc

@@ -11,8 +11,8 @@ def validate_gps(lat: Optional[float], lon: Optional[float]) -> None:
     if lat is None and lon is None:
         return
     if lat is None or lon is None:
-        raise ValidationException("gps", "lat və lon BİRGƏ verilməlidir (yalnız biri yox)", (lat, lon))
+        raise ValidationException("gps", "lat and lon must be provided TOGETHER (not just one)", (lat, lon))
     if not (-90.0 <= lat <= 90.0):
-        raise ValidationException("lat", "diapazon [-90, 90] xaricindədir", lat)
+        raise ValidationException("lat", "outside the range [-90, 90]", lat)
     if not (-180.0 <= lon <= 180.0):
-        raise ValidationException("lon", "diapazon [-180, 180] xaricindədir", lon)
+        raise ValidationException("lon", "outside the range [-180, 180]", lon)

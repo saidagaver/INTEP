@@ -57,4 +57,4 @@ if __name__ == "__main__":
     c.authorization_service.seed_defaults()  # The Role table must be populated BEFORE Admin.primary_role_name FK
     c.authentication_service.create_admin(None, "elvin.mammadov", "Str0ng!Passw0rd#2026", role="SuperAdmin")
     seed_demo_data(c, "elvin.mammadov")
-    print("Demo məlumatları yaradıldı.")
+    print("Demo data created.")

@@ -36,7 +36,7 @@ observed, first-hand:
 
 ```bash
 git clone <repository>   # or use your existing local checkout
-cd radar-sistemi-v3.1
+cd intelligent-national-traffic-enforcement-platform
 pip install -r requirements.txt
 python3 main.py
 ```

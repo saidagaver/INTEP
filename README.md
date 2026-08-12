@@ -191,9 +191,19 @@ for full detail and how to reproduce each result):
 
 ## Documentation
 
+- **[COMMERCIAL_OVERVIEW.md](COMMERCIAL_OVERVIEW.md)** — concise
+  summary for a commercial/technology buyer: what this is, what you'd
+  receive, current limitations, and intended licensing models.
 - **[docs/product/](docs/product/README.md)** — commercial documentation
   package: product overview, architecture, security, integration model,
   deployment, licensing, and more.
+- **[docs/product/commercial/](docs/product/commercial/README.md)** —
+  sales collateral: technical whitepaper, brochure, competitive
+  analysis, pricing, sales deck, go-to-market strategy.
+- **[docs/product/due-diligence/](docs/product/due-diligence/README.md)**
+  — an independent, evidence-based technical and commercial audit,
+  buyer analysis, and standalone-product breakdown, for an acquirer's
+  or investor's diligence team.
 - **[docs/architecture.md](docs/architecture.md)** — Clean Architecture layer
   reference.
 - **[docs/security.md](docs/security.md)** — security architecture and

@@ -97,8 +97,8 @@ class RSASigningAdapter(SigningAdapter):
             # non-RSA key would already have produced.
             if not isinstance(loaded_key, rsa.RSAPrivateKey):
                 raise ValueError(
-                    "RSASigningAdapter yalnız RSA private key qəbul edir "
-                    f"(RSA-PSS+SHA256) — alınan açar növü: {type(loaded_key).__name__}"
+                    "RSASigningAdapter only accepts an RSA private key "
+                    f"(RSA-PSS+SHA256) — received key type: {type(loaded_key).__name__}"
                 )
             self._private_key: rsa.RSAPrivateKey = loaded_key
         else:

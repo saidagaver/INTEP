@@ -2,7 +2,7 @@
 Management + Computer Vision + Human Review + AI Decision Policy + Four-Eyes."""
 import pytest
 
-from radar_sistemi.app.exceptions import PermissionDeniedException, RadarOfflineException, ValidationException
+from radar_sistemi.app.exceptions import CameraOfflineException, PermissionDeniedException, ValidationException
 from radar_sistemi.app.services.human_review_service import FourEyesViolationException
 
 
@@ -33,7 +33,7 @@ def test_submit_detection_rejects_unknown_event_type(cv_ready):
 
 def test_submit_detection_rejects_offline_camera(cv_ready):
     cv_ready.camera_service.set_status("test.superadmin", "CAM-01", "OFFLINE")
-    with pytest.raises(RadarOfflineException):
+    with pytest.raises(CameraOfflineException):
         cv_ready.computer_vision_service.submit_detection("CAM-01", "SEATBELT", 90.0)
 
 

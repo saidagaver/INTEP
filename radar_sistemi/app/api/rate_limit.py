@@ -35,5 +35,5 @@ def enforce_api_rate_limit(request: Request) -> None:
     limiter: RateLimiter = request.app.state.api_rate_limiter
     ip = get_client_ip(request)
     if not limiter.is_allowed(ip):
-        raise RateLimitExceededException(f"{container.settings.api_rate_limit_window_seconds}s sonra yenidən cəhd edin")
+        raise RateLimitExceededException(f"Try again in {container.settings.api_rate_limit_window_seconds}s")
     limiter.record(ip)

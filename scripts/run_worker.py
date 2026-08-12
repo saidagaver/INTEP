@@ -50,13 +50,13 @@ def main() -> None:
     heartbeat_file = _heartbeat_path()
     heartbeat_file.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"{len(workers)} worker işə salındı. Dayandırmaq üçün Ctrl+C.")
+    print(f"{len(workers)} worker(s) started. Press Ctrl+C to stop.")
 
     running = True
 
     def _stop(signum, frame):
         nonlocal running
-        print("Dayandırılır...")
+        print("Stopping...")
         running = False
         for w in workers:
             w.stop()
@@ -74,7 +74,7 @@ def main() -> None:
         if all(w.is_alive() for w in workers):
             heartbeat_file.write_text(str(time.time()), encoding="utf-8")
         else:
-            print("XƏBƏRDARLIQ: ən azı bir worker thread ölüb — heartbeat YENİLƏNMİR.", file=sys.stderr)
+            print("WARNING: at least one worker thread has died — heartbeat NOT being updated.", file=sys.stderr)
 
 
 if __name__ == "__main__":

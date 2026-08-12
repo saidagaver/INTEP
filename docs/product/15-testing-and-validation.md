@@ -12,7 +12,7 @@ engineering history and is not true of the current codebase.
 pytest -q --cache-clear
 ```
 
-Result at last validation: **348 passed, 9 skipped**. The 9 skipped
+Result at last validation: **347 passed, 9 skipped**. The 9 skipped
 tests are the real (non-mocked) PostgreSQL integration tests in
 `tests/integration/core/test_database_postgres_live.py`, which skip
 automatically when the `RADAR_POSTGRES_TEST_DSN` environment variable

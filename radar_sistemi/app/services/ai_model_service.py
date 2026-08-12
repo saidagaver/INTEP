@@ -22,7 +22,7 @@ class SelfApprovalNotAllowedException(AppException):
     default_http_status = 409
 
     def __init__(self):
-        super().__init__("Modeli qeydə alan şəxs ONU təsdiqləyə bilməz (Separation of Duties)")
+        super().__init__("The user who registered the model cannot approve it (Separation of Duties)")
 
 
 class AIModelService:
@@ -61,7 +61,7 @@ class AIModelService:
     def deploy_to_production(self, actor_username: str, model_id: int) -> None:
         model = self.ai_model_repository.get_by_id(model_id)
         if model.status != "APPROVED":
-            raise AppException(f"Model 'APPROVED' statusunda olmalıdır (hazırda: {model.status})",
+            raise AppException(f"Model must be in 'APPROVED' status (currently: {model.status})",
                                 error_code="INVALID_MODEL_STATUS")
         self.ai_model_repository.record_deployment(model_id)
         self.audit_service.log(actor_username, "ai_model_deployed", f"model_id={model_id}")

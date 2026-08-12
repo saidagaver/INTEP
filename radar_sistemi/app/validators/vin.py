@@ -42,20 +42,20 @@ def validate_vin(raw: str, require_checksum: bool = False) -> str:
     """Converts the VIN to uppercase and validates it, returning the
     canonicalized form. Raises `InvalidVINError` if invalid."""
     if raw is None or not str(raw).strip():
-        raise InvalidVINError("VIN boşdur", value=str(raw))
+        raise InvalidVINError("VIN is empty", value=str(raw))
 
     vin = str(raw).strip().upper()
     if not _VIN_RE.match(vin):
         raise InvalidVINError(
-            "VIN 17 simvoldan ibarət olmalı və I/O/Q hərflərini İSTİFADƏ ETMƏMƏLİDİR", value=vin
+            "VIN must be 17 characters and must NOT use the letters I/O/Q", value=vin
         )
 
     if require_checksum:
         expected = _check_digit(vin)
         if vin[8] != expected:
             raise InvalidVINError(
-                f"VIN check-digit uyğun gəlmir (9-cu mövqe: gözlənilən '{expected}', "
-                f"tapılan '{vin[8]}') — YALNIZ Şimali Amerika VIN-ləri üçün etibarlıdır",
+                f"VIN check-digit mismatch (position 9: expected '{expected}', "
+                f"found '{vin[8]}') — valid ONLY for North American VINs",
                 value=vin,
             )
     return vin

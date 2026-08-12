@@ -25,16 +25,16 @@ _UNSAFE_FILENAME_RE = re.compile(r'[^A-Za-z0-9._-]')
 def validate_mime_type(mime_type: str, allowed: set) -> None:
     if mime_type not in allowed:
         raise ValidationException(
-            "mime_type", f"icazə verilməyən fayl tipi (icazəli: {sorted(allowed)})", mime_type
+            "mime_type", f"file type not allowed (allowed: {sorted(allowed)})", mime_type
         )
 
 
 def validate_file_size(size_bytes: int, max_bytes: int) -> None:
     if size_bytes <= 0:
-        raise ValidationException("file_size_bytes", "0 və ya mənfi ola bilməz", size_bytes)
+        raise ValidationException("file_size_bytes", "must not be zero or negative", size_bytes)
     if size_bytes > max_bytes:
         raise ValidationException(
-            "file_size_bytes", f"maksimum icazəli ölçünü ({max_bytes} bayt) keçir", size_bytes
+            "file_size_bytes", f"exceeds the maximum allowed size ({max_bytes} bytes)", size_bytes
         )
 
 
@@ -45,7 +45,7 @@ def sanitize_filename(filename: str) -> str:
     base = filename.rsplit("/", 1)[-1].rsplit("\\", 1)[-1]  # discard the directory portion
     cleaned = _UNSAFE_FILENAME_RE.sub("_", base)
     if not cleaned or cleaned in (".", ".."):
-        raise ValidationException("filename", "sanitizasiyadan sonra etibarlı ad qalmadı", filename)
+        raise ValidationException("filename", "no valid name remained after sanitization", filename)
     return cleaned
 
 

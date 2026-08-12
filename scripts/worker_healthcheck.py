@@ -29,13 +29,13 @@ def main() -> int:
 
     heartbeat_file = Path(get_settings().log_dir) / "worker_heartbeat.txt"
     if not heartbeat_file.exists():
-        print(f"UĞURSUZ: heartbeat faylı yoxdur ({heartbeat_file})", file=sys.stderr)
+        print(f"FAILED: heartbeat file not found ({heartbeat_file})", file=sys.stderr)
         return 1
     age = time.time() - heartbeat_file.stat().st_mtime
     if age > MAX_HEARTBEAT_AGE_SECONDS:
-        print(f"UĞURSUZ: heartbeat köhnəlib ({age:.1f}s > {MAX_HEARTBEAT_AGE_SECONDS}s)", file=sys.stderr)
+        print(f"FAILED: heartbeat is stale ({age:.1f}s > {MAX_HEARTBEAT_AGE_SECONDS}s)", file=sys.stderr)
         return 1
-    print(f"OK: heartbeat {age:.1f}s əvvəl yenilənib")
+    print(f"OK: heartbeat updated {age:.1f}s ago")
     return 0
 
 

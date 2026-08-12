@@ -41,4 +41,4 @@ class ESignatureAdapter(ExternalSystemAdapter):
         return True
 
     def sign_document(self, document_hash: str, signer_id: str) -> str:
-        raise NotImplementedError("Real e-imza inteqrasiyası qoşulmayıb (STUB)")
+        raise NotImplementedError("Real e-signature integration is not connected (STUB)")

@@ -300,7 +300,7 @@ class PostgresDatabase:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise ConnectionPoolExhaustedException(
-                        f"{timeout}s ərzində Postgres connection pool-dan boş bağlantı tapılmadı: {exc}"
+                        f"No free connection from the Postgres connection pool within {timeout}s: {exc}"
                     ) from exc
                 time.sleep(min(backoff, remaining))
                 backoff = min(backoff * 2, 0.25)
@@ -394,7 +394,7 @@ class PostgresDatabase:
             except self._psycopg2.Error as exc:
                 conn.rollback()
                 _reraise_as_sqlite_integrity_error_if_applicable(exc)
-                raise TransactionException(f"Postgres sorğusu uğursuz oldu: {exc}") from exc
+                raise TransactionException(f"Postgres query failed: {exc}") from exc
             if not already_in_transaction:
                 conn.commit()
             if translated_with_returning != translated and fetched:

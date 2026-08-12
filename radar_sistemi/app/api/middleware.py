@@ -49,7 +49,7 @@ class CorrelationIdMiddleware(BaseHTTPMiddleware):
                 duration_ms = (time.monotonic() - start) * 1000
                 logger.exception(
                     f"request_id={request_id} method={request.method} path={request.url.path} "
-                    f"duration_ms={duration_ms:.1f} gözlənilməz xəta"
+                    f"duration_ms={duration_ms:.1f} unexpected error"
                 )
                 http_requests_total.labels(method=request.method, path=_route_template(request),
                                             status="500").inc()

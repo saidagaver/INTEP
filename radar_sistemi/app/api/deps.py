@@ -45,7 +45,7 @@ def get_current_actor(
     `InvalidSessionException` if invalid/absent — the global error
     handler (see `errors.py`) converts this to a 401."""
     if credentials is None:
-        raise InvalidSessionException("Authorization: Bearer <token> başlığı tələb olunur")
+        raise InvalidSessionException("Authorization: Bearer <token> header is required")
     container = get_container(request)
     payload = container.authentication_service.verify_session(credentials.credentials)
     return payload.username

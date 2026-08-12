@@ -43,7 +43,7 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
-        return _error_response(422, "REQUEST_VALIDATION_ERROR", "Giriş validasiyası uğursuz oldu",
+        return _error_response(422, "REQUEST_VALIDATION_ERROR", "Request validation failed",
                                 {"errors": jsonable_encoder(exc.errors())})
 
     @app.exception_handler(Exception)
@@ -51,5 +51,5 @@ def register_exception_handlers(app: FastAPI) -> None:
         # Non-structured (unexpected) errors must NEVER leak the raw
         # `str(exc)`/stack-trace to the caller — it is ONLY fully logged
         # on the server, and a generic 500 is returned to the caller.
-        logger.exception(f"İşlənməmiş istisna: {exc}")
-        return _error_response(500, "INTERNAL_ERROR", "Daxili server xətası", {})
+        logger.exception(f"Unhandled exception: {exc}")
+        return _error_response(500, "INTERNAL_ERROR", "Internal server error", {})

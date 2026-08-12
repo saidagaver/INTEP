@@ -5,7 +5,17 @@ simply READING violations (see `services/authorization_service.py`) —
 the existing `report_service.export_violations_csv()` requires
 `CAN_EXPORT_REPORT` ONLY for EXPORT, NOT for simple viewing. This
 endpoint follows the SAME layering: any AUTHENTICATED actor
-(`get_current_actor`) can view, no additional permission is REQUIRED."""
+(`get_current_actor`) can view, no additional permission is REQUIRED.
+
+KNOWN LIMITATION (self-documented, not hidden — see
+`docs/product/19-known-limitations.md` and
+`docs/product/06-identity-and-access-management.md`): these two
+endpoints do NOT call the ABAC engine (`security/abac.py`), so there is
+no region-scoping check here — an authenticated actor from Region A can
+currently view a violation belonging to Region B. `security/abac.py`
+is implemented and independently unit-tested; wiring it in here would
+additionally require a `region` attribute on `ViolationEntity`/the
+`Violation` table, which the reference schema does not yet carry."""
 from typing import Optional
 
 from fastapi import APIRouter, Depends

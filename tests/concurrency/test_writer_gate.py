@@ -190,7 +190,7 @@ def test_commit_failure_raises_structured_transaction_exception(tmp_path):
 
     db._pool.put(_FlakyCommitConn())
 
-    with pytest.raises(TransactionException, match="konkurrensiya"):
+    with pytest.raises(TransactionException, match="concurrency"):
         with db.transaction() as conn:
             conn.execute("INSERT INTO T (val) VALUES ('x')")
 

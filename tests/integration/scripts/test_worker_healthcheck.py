@@ -32,7 +32,7 @@ def _run(log_dir: Path) -> subprocess.CompletedProcess:
 def test_missing_heartbeat_file_is_unhealthy(tmp_path):
     result = _run(tmp_path)
     assert result.returncode == 1
-    assert "heartbeat faylı yoxdur" in result.stderr
+    assert "heartbeat file not found" in result.stderr
 
 
 def test_fresh_heartbeat_file_is_healthy(tmp_path):
@@ -50,4 +50,4 @@ def test_stale_heartbeat_file_is_unhealthy(tmp_path):
     os.utime(heartbeat_file, (stale_time, stale_time))
     result = _run(tmp_path)
     assert result.returncode == 1
-    assert "köhnəlib" in result.stderr
+    assert "is stale" in result.stderr

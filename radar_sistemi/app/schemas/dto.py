@@ -89,9 +89,9 @@ class LawAmendmentDTO:
 
     def __post_init__(self):
         if self.fine_amount < 0:
-            raise ValueError("fine_amount mənfi ola bilməz")
+            raise ValueError("fine_amount must not be negative")
         if self.penalty_points < 0:
-            raise ValueError("penalty_points mənfi ola bilməz")
+            raise ValueError("penalty_points must not be negative")
 
 
 @dataclass
@@ -119,7 +119,7 @@ class RadarRegistrationDTO:
         self.radar_code = validate_radar_code(self.radar_code)
         validate_gps(self.lat, self.lon)
         if self.speed_limit <= 0:
-            raise ValueError("speed_limit müsbət olmalıdır")
+            raise ValueError("speed_limit must be positive")
 
 
 @dataclass

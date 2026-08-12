@@ -22,7 +22,7 @@ class LowConfidenceOCRException(OCRException):
 
     def __init__(self, confidence: float, threshold: float):
         super().__init__(
-            f"OCR etibarlılığı ({confidence}%) həddi ({threshold}%) keçmir — insan yoxlaması tələb olunur",
+            f"OCR confidence ({confidence}%) is below the threshold ({threshold}%) — human review required",
             details={"confidence": confidence, "threshold": threshold},
         )
 
@@ -37,15 +37,36 @@ class UnknownRadarException(RadarException):
     default_http_status = 404
 
     def __init__(self, radar_code: str):
-        super().__init__(f"Naməlum radar: {radar_code}", details={"radar_code": radar_code})
+        super().__init__(f"Unknown radar: {radar_code}", details={"radar_code": radar_code})
 
 
 class RadarOfflineException(RadarException):
     default_error_code = "RADAR_OFFLINE"
 
     def __init__(self, radar_code: str, status: str):
-        super().__init__(f"Radar '{radar_code}' aktiv deyil (status={status})",
+        super().__init__(f"Radar '{radar_code}' is not active (status={status})",
                           details={"radar_code": radar_code, "status": status})
+
+
+class CameraException(AppException):
+    default_error_code = "CAMERA_ERROR"
+    default_http_status = 422
+
+
+class UnknownCameraException(CameraException):
+    default_error_code = "UNKNOWN_CAMERA"
+    default_http_status = 404
+
+    def __init__(self, camera_code: str):
+        super().__init__(f"Unknown camera: {camera_code}", details={"camera_code": camera_code})
+
+
+class CameraOfflineException(CameraException):
+    default_error_code = "CAMERA_OFFLINE"
+
+    def __init__(self, camera_code: str, status: str):
+        super().__init__(f"Camera '{camera_code}' is not active (status={status})",
+                          details={"camera_code": camera_code, "status": status})
 
 
 class FineException(AppException):
@@ -57,7 +78,7 @@ class NoApplicableLawException(FineException):
     default_error_code = "NO_APPLICABLE_LAW"
 
     def __init__(self, law_code: str, at_ts: str):
-        super().__init__(f"'{law_code}' üçün {at_ts} anında qüvvədə olan qanun versiyası tapılmadı",
+        super().__init__(f"No law version in force for '{law_code}' at {at_ts}",
                           details={"law_code": law_code, "at_ts": at_ts})
 
 
@@ -71,7 +92,7 @@ class NoRouteFoundException(RouteException):
     default_http_status = 404
 
     def __init__(self, radar_from: str, radar_to: str):
-        super().__init__(f"'{radar_from}' -> '{radar_to}' arasında marşrut tapılmadı",
+        super().__init__(f"No route found between '{radar_from}' and '{radar_to}'",
                           details={"radar_from": radar_from, "radar_to": radar_to})
 
 
@@ -84,8 +105,8 @@ class IntegrityCheckFailedException(EvidenceException):
     default_error_code = "INTEGRITY_CHECK_FAILED"
 
     def __init__(self, entity: str, identifier: object):
-        super().__init__(f"{entity} (id={identifier}) bütövlük yoxlamasından keçmədi — "
-                          f"məzmun dəyişdirilmiş ola bilər",
+        super().__init__(f"{entity} (id={identifier}) failed the integrity check — "
+                          f"content may have been altered",
                           details={"entity": entity, "identifier": str(identifier)})
 
 

@@ -54,19 +54,19 @@ def verify_access_token(token: str) -> AccessTokenPayload:
     try:
         payload_b64, signature = token.rsplit(".", 1)
     except ValueError as exc:
-        raise InvalidSessionException("token formatı yanlışdır") from exc
+        raise InvalidSessionException("invalid token format") from exc
 
     expected_signature = _sign(payload_b64)
     if not hmac.compare_digest(signature, expected_signature):
-        raise InvalidSessionException("token imzası etibarsızdır")
+        raise InvalidSessionException("invalid token signature")
 
     try:
         payload = json.loads(base64.urlsafe_b64decode(payload_b64.encode("ascii")))
     except Exception as exc:
-        raise InvalidSessionException("token payload-u oxuna bilmədi") from exc
+        raise InvalidSessionException("could not read token payload") from exc
 
     if payload["expires_at"] < now_azt().isoformat():
-        raise InvalidSessionException("token vaxtı bitib")
+        raise InvalidSessionException("token has expired")
 
     return AccessTokenPayload(**payload)
 

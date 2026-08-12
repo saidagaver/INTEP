@@ -60,5 +60,5 @@ class EventBus:
             try:
                 handler(event)
             except Exception:
-                logger.exception(f"Event handler xəta verdi: event={event_name} handler={handler!r}")
+                logger.exception(f"Event handler raised an error: event={event_name} handler={handler!r}")
         return event

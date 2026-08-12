@@ -48,7 +48,7 @@ _UNSAFE_KEY_RE = re.compile(r"^[A-Za-z0-9._/\-]+$")
 
 def _validate_key(key: str) -> None:
     if not key or key.startswith("/") or ".." in key or not _UNSAFE_KEY_RE.match(key):
-        raise ObjectKeyError(f"Etibarsız object storage açarı: {key!r}")
+        raise ObjectKeyError(f"Invalid object storage key: {key!r}")
 
 
 class ObjectStorage(ABC):
@@ -89,7 +89,7 @@ class LocalFilesystemObjectStorage(ObjectStorage):
         _validate_key(key)
         path = (self.base_dir / key).resolve()
         if self.base_dir not in path.parents and path != self.base_dir:
-            raise ObjectKeyError(f"Açar base_dir xaricinə çıxır: {key!r}")
+            raise ObjectKeyError(f"Key resolves outside base_dir: {key!r}")
         return path
 
     def put(self, key: str, data: bytes) -> str:
@@ -101,7 +101,7 @@ class LocalFilesystemObjectStorage(ObjectStorage):
     def get(self, key: str) -> bytes:
         path = self._resolve(key)
         if not path.exists():
-            raise FileNotFoundError(f"Object storage-da tapılmadı: {key!r}")
+            raise FileNotFoundError(f"Not found in object storage: {key!r}")
         return path.read_bytes()
 
     def exists(self, key: str) -> bool:

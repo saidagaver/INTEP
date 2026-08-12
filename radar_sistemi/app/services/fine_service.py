@@ -94,7 +94,7 @@ class FineService:
         final_fine = round(base_fine * net_pct, 2)
 
         if surcharge_pct:
-            notes.append(f"repeat_offender_surcharge=+{surcharge_pct * 100:.0f}% ({prior_count} əvvəlki pozuntu)")
+            notes.append(f"repeat_offender_surcharge=+{surcharge_pct * 100:.0f}% ({prior_count} prior violations)")
         if discount_pct:
             notes.append(f"first_offense_discount=-{discount_pct * 100:.0f}%")
 
@@ -146,7 +146,7 @@ class FineService:
     def review_violation(self, actor_username: str, violation_id: int, decision: str,
                           review_notes: str = "") -> None:
         if decision not in ("UPHELD", "OVERTURNED", "PARTIAL"):
-            raise ValueError("decision 'UPHELD', 'OVERTURNED' və ya 'PARTIAL' olmalıdır")
+            raise ValueError("decision must be 'UPHELD', 'OVERTURNED', or 'PARTIAL'")
         before = self.violation_repository.get_by_id(violation_id).status
         new_status = "CANCELLED" if decision == "OVERTURNED" else "ACTIVE"
         self.violation_repository.update_lifecycle(

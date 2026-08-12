@@ -24,7 +24,7 @@ class IAGService:
         )
         self.audit_service.log(actor_username, f"{AuditLogType.SECURITY}.jit_access_granted",
                                 f"target={target_username} permission={permission_name} "
-                                f"ttl={ttl_minutes}dəq: {justification}")
+                                f"ttl={ttl_minutes}min: {justification}")
         return grant_id
 
     def has_effective_permission(self, username: str, permission_name: str) -> bool:
@@ -50,7 +50,7 @@ class IAGService:
         # Break-Glass is ALWAYS logged IMMEDIATELY at SECURITY level —
         # NO delay/concealment (§11 requirement).
         self.audit_service.log(actor_username, f"{AuditLogType.SECURITY}.break_glass_activated",
-                                f"reason={reason} ttl={ttl_minutes}dəq", success=True)
+                                f"reason={reason} ttl={ttl_minutes}min", success=True)
         return log_id
 
     def is_break_glass_active(self, username: str) -> bool:
@@ -87,7 +87,7 @@ class IAGService:
     @require_permission("CAN_MANAGE_ACCESS_CERTIFICATION")
     def decide_certification_item(self, actor_username: str, item_id: int, decision: str) -> None:
         if decision not in ("CERTIFIED", "REVOKED"):
-            raise ValueError("decision 'CERTIFIED' və ya 'REVOKED' olmalıdır")
+            raise ValueError("decision must be 'CERTIFIED' or 'REVOKED'")
         self.iag_repository.decide_certification_item(item_id, decision, actor_username)
         self.audit_service.log(actor_username, "access_certification_decision",
                                 f"item_id={item_id}: {decision}")

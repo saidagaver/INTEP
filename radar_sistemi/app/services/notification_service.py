@@ -63,7 +63,7 @@ class NotificationService:
     def send_with_retry(self, channel: str, recipient: str, message: str,
                          subject: Optional[str] = None, max_attempts: int = 3) -> bool:
         if channel not in _SENDERS:
-            raise NotificationException(f"Naməlum kanal: {channel}")
+            raise NotificationException(f"Unknown channel: {channel}")
         notification_id = self.notification_repository.create(channel, recipient, message, subject)
 
         sender = _SENDERS[channel]
@@ -75,7 +75,7 @@ class NotificationService:
                 return True
             except Exception as exc:  # stub senders normally don't error, real providers might
                 last_error = str(exc)
-                logger.warning(f"Bildiriş cəhdi {attempt}/{max_attempts} uğursuz: {exc}")
+                logger.warning(f"Notification attempt {attempt}/{max_attempts} failed: {exc}")
 
         self.notification_repository.mark_attempt(notification_id, False, last_error)
         return False
@@ -86,8 +86,8 @@ class NotificationService:
         if payload.get("is_exempt"):
             return
         self.send_with_retry("EMAIL", "violations@az-radar.gov.az",
-                              f"Yeni pozuntu: plate={payload['plate']} fine={payload['fine_amount']}",
-                              subject="Yeni pozuntu qeydə alındı")
+                              f"New violation: plate={payload['plate']} fine={payload['fine_amount']}",
+                              subject="New violation recorded")
 
     def notify_radar_offline(self, event) -> None:
         payload = event.payload

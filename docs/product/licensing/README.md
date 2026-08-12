@@ -10,7 +10,7 @@ and creates no contractual obligation on its own. Every bracketed
 parties and their counsel before this becomes a real agreement.
 
 The base platform's copyright holder and default license posture are
-established facts, not negotiated terms: copyright is held by **Abidin
+established facts, not negotiated terms: copyright is held by **Said
 Agaverdiyev** (2024–2026) under a **Proprietary / All Rights Reserved**
 model — see the top-level [`LICENSE`](../../../LICENSE) file. The
 remaining commercial structures below (pricing, deployment scope,

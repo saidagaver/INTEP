@@ -73,7 +73,7 @@ def test_command_maker_checker_flow(ops_ready):
     assert ops_ready.operations_repository.get_command(cmd_id).status == "APPROVED"
 
     result = ops_ready.operations_command_service.execute_command("monitor1", cmd_id)
-    assert result == "OK (simulyasiya)"
+    assert result == "OK (simulated)"
     assert ops_ready.operations_repository.get_command(cmd_id).status == "EXECUTED"
 
 

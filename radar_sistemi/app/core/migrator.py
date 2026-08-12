@@ -83,9 +83,9 @@ def apply_pending_migrations(db: Database, migrations_dir: Path) -> List[str]:
                     (version, path.name, now_azt().isoformat()),
                 )
             except Exception:
-                logger.error(f"Miqrasiya UĞURSUZ oldu: {path.name}")
+                logger.error(f"Migration FAILED: {path.name}")
                 raise
-            logger.info(f"Miqrasiya tətbiq olundu: {path.name}")
+            logger.info(f"Migration applied: {path.name}")
             applied_now.append(path.name)
 
     return applied_now

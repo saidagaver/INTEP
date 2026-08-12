@@ -20,6 +20,13 @@ for the technical interface provided at each boundary.
   the internal certificate-based device identity registry.
 - **No independent third-party penetration test** has been performed
   against this codebase as part of this delivery.
+- **ABAC (region-scoping) is not yet wired into every read endpoint.**
+  The ABAC policy engine is implemented and tested standalone (see
+  [06-identity-and-access-management.md](06-identity-and-access-management.md)),
+  but the violations list/detail endpoints currently authorize on RBAC
+  (any authenticated actor) alone, without an additional region check.
+  This is a self-documented scope boundary, not a hidden defect — see
+  `radar_sistemi/app/api/routers/violations.py` for the in-code note.
 
 ## Data / Content
 

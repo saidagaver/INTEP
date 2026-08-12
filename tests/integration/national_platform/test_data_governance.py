@@ -108,5 +108,5 @@ def test_rotate_signing_key_requires_permission(container):
 
 def test_rotate_signing_key_rejects_unknown_purpose(admin_container):
     import pytest
-    with pytest.raises(ValueError, match="Naməlum key_purpose"):
+    with pytest.raises(ValueError, match="Unknown key_purpose"):
         admin_container.data_governance_service.rotate_signing_key("test.superadmin", "not_a_real_purpose")

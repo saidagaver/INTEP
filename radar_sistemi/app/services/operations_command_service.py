@@ -18,7 +18,7 @@ class SelfApprovalNotAllowedException(AppException):
     default_http_status = 409
 
     def __init__(self):
-        super().__init__("Əmri sifariş edən şəxs ONU təsdiqləyə bilməz (Separation of Duties)")
+        super().__init__("The user who requested the command cannot approve it (Separation of Duties)")
 
 
 class OperationsCommandService:
@@ -74,7 +74,7 @@ class OperationsCommandService:
         if len(recent) < 2:
             return None
         group_id = self.operations_repository.create_correlation_group(
-            root_cause_hint=f"{source_component} — {len(recent)} insident {window_minutes} dəq ərzində"
+            root_cause_hint=f"{source_component} — {len(recent)} incidents within {window_minutes} min"
         )
         for incident in recent:
             self.operations_repository.link_incident_to_group(incident.id, group_id)
@@ -124,10 +124,10 @@ class OperationsCommandService:
     def execute_command(self, actor_username: str, command_id: int, executor_fn=None) -> str:
         command = self.operations_repository.get_command(command_id)
         if command.status != "APPROVED":
-            raise AppException(f"Əmr 'APPROVED' statusunda olmalıdır (hazırda: {command.status})",
+            raise AppException(f"Command must be in 'APPROVED' status (currently: {command.status})",
                                 error_code="COMMAND_NOT_APPROVED")
         try:
-            result = executor_fn(command) if executor_fn else "OK (simulyasiya)"
+            result = executor_fn(command) if executor_fn else "OK (simulated)"
             self.operations_repository.record_execution(command_id, str(result), success=True)
             self.audit_service.log(actor_username, "operational_command_executed", f"id={command_id}: {result}")
             return result

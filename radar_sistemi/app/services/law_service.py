@@ -52,7 +52,7 @@ class LawService:
     @require_permission("CAN_EDIT_LAW")
     def amend(self, actor_username: str, dto: LawAmendmentDTO) -> int:
         if dto.gazette_number and not verify_gazette_reference(dto.gazette_number):
-            raise ValidationException("gazette_number", "format 'YYYY/NNN' olmalıdır", dto.gazette_number)
+            raise ValidationException("gazette_number", "format must be 'YYYY/NNN'", dto.gazette_number)
 
         checksum = self._checksum(dto.code, dto.article_no, dto.description, dto.fine_amount,
                                    dto.penalty_points, dto.effective_from)

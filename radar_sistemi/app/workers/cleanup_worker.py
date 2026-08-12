@@ -18,6 +18,6 @@ class CleanupJob:
 def build_cleanup_worker(retention_service: RetentionService, db: Optional[DatabaseLike] = None) -> BackgroundWorker:
     def handler(job: CleanupJob) -> None:
         result = retention_service.purge_expired_records()
-        logger.info(f"Təmizləmə tamamlandı: {result}")
+        logger.info(f"Cleanup completed: {result}")
 
     return BackgroundWorker("cleanup", handler, db=db, job_class=CleanupJob if db else None)

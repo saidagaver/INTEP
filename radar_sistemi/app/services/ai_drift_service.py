@@ -115,7 +115,7 @@ class AIDriftService:
                 recent_average_confidence=0.0, baseline_average_confidence=0.0,
                 recent_false_positive_rate=0.0, baseline_false_positive_rate=0.0,
                 confidence_drift=0.0, accuracy_drift=0.0,
-                message=(f"Analiz üçün kifayət qədər baxılmış hadisə yoxdur "
+                message=(f"Insufficient reviewed events for analysis "
                          f"({total} < {self._MINIMUM_SAMPLES})."),
             )
 
@@ -158,12 +158,12 @@ class AIDriftService:
     def _classify(self, confidence_drift: float, accuracy_drift: float, sample_count: int) -> tuple:
         if confidence_drift >= self._DRIFT_CONFIDENCE_DRIFT or accuracy_drift >= self._DRIFT_ACCURACY_DRIFT:
             return DriftStatus.DRIFT, (
-                f"Ciddi drift aşkarlandı ({sample_count} hadisə əsasında) — "
-                f"modelin YENİDƏN qiymətləndirilməsi tövsiyə olunur."
+                f"Significant drift detected (based on {sample_count} events) — "
+                f"re-evaluation of the model is recommended."
             )
         if confidence_drift >= self._WARNING_CONFIDENCE_DRIFT or accuracy_drift >= self._WARNING_ACCURACY_DRIFT:
             return DriftStatus.WARNING, (
-                f"Xəbərdarlıq səviyyəsində dəyişiklik aşkarlandı ({sample_count} hadisə əsasında) — "
-                f"izləməyə davam edin."
+                f"Warning-level change detected (based on {sample_count} events) — "
+                f"continue monitoring."
             )
-        return DriftStatus.STABLE, f"Model sabitdir ({sample_count} hadisə əsasında)."
+        return DriftStatus.STABLE, f"Model is stable (based on {sample_count} events)."

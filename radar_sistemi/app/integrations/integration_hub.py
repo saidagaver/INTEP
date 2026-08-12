@@ -39,9 +39,9 @@ class IntegrationHub:
                 return True
             except Exception as exc:
                 last_error = str(exc)
-                logger.warning(f"Integration dispatch cəhdi {attempt}/{self.max_attempts} uğursuz: {exc}")
+                logger.warning(f"Integration dispatch attempt {attempt}/{self.max_attempts} failed: {exc}")
         self._dead_letters.append(DeadLetterItem(payload=payload, error=last_error, attempts=self.max_attempts))
-        logger.error(f"Integration dispatch DEAD-LETTER-ə düşdü: {last_error}")
+        logger.error(f"Integration dispatch moved to DEAD-LETTER: {last_error}")
         return False
 
     def list_dead_letters(self) -> List[DeadLetterItem]:

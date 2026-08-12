@@ -79,7 +79,7 @@ def bootstrap_if_empty(db: PostgresDatabase, schema_sql_path: Path) -> bool:
         conn.execute(f"SELECT pg_advisory_lock({_BOOTSTRAP_ADVISORY_LOCK_ID})")
         try:
             if _has_any_table_on(conn):
-                logger.info("PostgreSQL bazasında artıq cədvəllər mövcuddur — bootstrap ATLANDI.")
+                logger.info("Tables already exist in the PostgreSQL database — bootstrap SKIPPED.")
                 return False
 
             sql_text = schema_sql_path.read_text(encoding="utf-8")
@@ -94,7 +94,7 @@ def bootstrap_if_empty(db: PostgresDatabase, schema_sql_path: Path) -> bool:
             cur = conn.cursor()
             cur.execute(sql_text)
             conn.commit()
-            logger.info(f"PostgreSQL bootstrap tətbiq olundu: {schema_sql_path.name}")
+            logger.info(f"PostgreSQL bootstrap applied: {schema_sql_path.name}")
             return True
         finally:
             conn.execute(f"SELECT pg_advisory_unlock({_BOOTSTRAP_ADVISORY_LOCK_ID})")

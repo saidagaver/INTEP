@@ -79,7 +79,7 @@ class DataGovernanceService:
             ).fetchall():
                 self.data_governance_repository.report_issue(
                     "Violation", "LOGICAL_CONTRADICTION",
-                    "fine_amount > 0 AMMA law_code boşdur", str(row["id"]),
+                    "fine_amount > 0 BUT law_code is empty", str(row["id"]),
                 )
                 issues_found.append({"table": "Violation", "record_id": row["id"], "type": "LOGICAL_CONTRADICTION"})
 
@@ -109,7 +109,7 @@ class DataGovernanceService:
                 "SELECT id FROM Violation WHERE occurred_at > ?", (now_iso,)
             ).fetchall():
                 self.data_governance_repository.report_issue(
-                    "Violation", "INVALID_DATE", "occurred_at gələcəkdədir", str(row["id"]),
+                    "Violation", "INVALID_DATE", "occurred_at is in the future", str(row["id"]),
                 )
                 issues_found.append({"table": "Violation", "record_id": row["id"], "type": "INVALID_DATE"})
 
@@ -145,7 +145,7 @@ class DataGovernanceService:
         verified with the old key (see `security/kms_adapter.py`)."""
         registry = self.signing_key_registries.get(key_purpose)
         if registry is None:
-            raise ValueError(f"Naməlum key_purpose: {key_purpose!r} (qeydiyyatdan keçməyib)")
+            raise ValueError(f"Unknown key_purpose: {key_purpose!r} (not registered)")
         old_fingerprint = registry.fingerprint()
         new_key_id = registry.rotate()
         new_fingerprint = registry.fingerprint()

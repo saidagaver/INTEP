@@ -46,7 +46,7 @@ def region_match_policy(ctx: AccessContext) -> Optional[str]:
     check — the caller must filter them out before passing them to
     `evaluate()`)."""
     if ctx.resource_region and ctx.region and ctx.resource_region != ctx.region:
-        return f"istifadəçi regionu ({ctx.region}) resurs regionu ({ctx.resource_region}) ilə uyğun deyil"
+        return f"user region ({ctx.region}) does not match resource region ({ctx.resource_region})"
     return None
 
 
@@ -54,13 +54,13 @@ def shift_policy(ctx: AccessContext) -> Optional[str]:
     """Operational actions can be performed ONLY by a user who is
     currently on shift (related to §17 Shift Management)."""
     if not ctx.on_shift:
-        return "istifadəçi hazırda növbədə deyil"
+        return "user is not currently on shift"
     return None
 
 
 def device_trust_policy(ctx: AccessContext) -> Optional[str]:
     if not ctx.device_trusted:
-        return "cihaz etibarlı (trusted) siyahıda deyil"
+        return "device is not on the trusted list"
     return None
 
 
@@ -68,7 +68,7 @@ def lockdown_policy(ctx: AccessContext) -> Optional[str]:
     """If the system is in 'LOCKDOWN' mode (cyber threat/emergency),
     ONLY a Security Administrator can perform operations."""
     if ctx.security_posture == "LOCKDOWN" and ctx.role != "Security Administrator":
-        return "sistem LOCKDOWN rejimindədir — yalnız Security Administrator əməliyyat apara bilər"
+        return "system is in LOCKDOWN mode — only a Security Administrator may act"
     return None
 
 
@@ -83,4 +83,4 @@ def evaluate(ctx: AccessContext, policies: Optional[List[PolicyFunc]] = None) ->
     for policy in (policies if policies is not None else DEFAULT_POLICIES):
         reason = policy(ctx)
         if reason:
-            raise ABACDeniedException(f"ABAC siyasəti rədd etdi ({ctx.username}): {reason}")
+            raise ABACDeniedException(f"ABAC policy denied ({ctx.username}): {reason}")

@@ -48,7 +48,7 @@ class ComputerVisionService:
         directly (see the module-level AI Decision Policy comment) — it
         ONLY creates an event with `PENDING_REVIEW` status."""
         if event_type not in NEVER_AUTO_DECIDE_TYPES:
-            raise ValidationException("event_type", "naməlum CV hadisə növü", event_type)
+            raise ValidationException("event_type", "unknown CV event type", event_type)
         self.camera_service.assert_operational(camera_code)
 
         evidence_hash = sha256_hex(camera_code, event_type, plate_candidate, confidence,

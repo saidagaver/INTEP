@@ -41,7 +41,7 @@ def build_archive_worker(object_storage: Optional[ObjectStorage] = None,
     def handler(job: ArchiveJob) -> None:
         if object_storage is None:
             logger.info(f"[STUB ARCHIVE] {job.entity_type}#{job.entity_id} -> {job.photo_path} "
-                        f"(object_storage konfiqurasiya olunmayıb)")
+                        f"(object_storage is not configured)")
             return
         record = {
             "entity_type": job.entity_type, "entity_id": job.entity_id,
@@ -49,6 +49,6 @@ def build_archive_worker(object_storage: Optional[ObjectStorage] = None,
         }
         key = f"archive/{job.entity_type}/{job.entity_id}.json"
         uri = object_storage.put(key, json.dumps(record).encode("utf-8"))
-        logger.info(f"Arxivləşdirildi: {job.entity_type}#{job.entity_id} -> {uri}")
+        logger.info(f"Archived: {job.entity_type}#{job.entity_id} -> {uri}")
 
     return BackgroundWorker("archive", handler, db=db, job_class=ArchiveJob if db else None)

@@ -95,7 +95,7 @@ class EvidenceService:
     def verify_chain_as(self, actor_username: str, entity_type: str) -> Tuple[bool, Optional[int]]:
         result = self.verify_chain(entity_type)
         self.evidence_repository.add_custody_event(entity_type, 0, actor_username, "VIEWED",
-                                                     notes=f"verify_chain(bütöv={result[0]})")
+                                                     notes=f"verify_chain(intact={result[0]})")
         return result
 
     @require_permission("CAN_VIEW_EVIDENCE")

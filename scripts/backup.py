@@ -28,7 +28,7 @@ from radar_sistemi.app.config import get_settings
 def create_backup(output_dir: Path) -> Path:
     settings = get_settings()
     if settings.db_path == ":memory:":
-        raise RuntimeError("`:memory:` bazası backup edilə bilməz (test mühiti)")
+        raise RuntimeError("cannot back up the `:memory:` database (test environment)")
 
     output_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -52,7 +52,7 @@ def create_backup(output_dir: Path) -> Path:
     meta_path = backup_path.with_suffix(".meta.json")
     meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
-    print(f"Backup yaradıldı: {backup_path}")
+    print(f"Backup created: {backup_path}")
     print(f"SHA256: {sha256}")
     print(f"Metadata: {meta_path}")
     return backup_path

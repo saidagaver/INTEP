@@ -52,6 +52,6 @@ def refresh(payload: RefreshRequest, container: Container = Depends(get_containe
 def logout(container: Container = Depends(get_container),
            credentials: HTTPAuthorizationCredentials = Depends(_bearer_scheme)) -> None:
     if credentials is None:
-        raise InvalidSessionException("Authorization: Bearer <token> başlığı tələb olunur")
+        raise InvalidSessionException("Authorization: Bearer <token> header is required")
     payload = verify_access_token(credentials.credentials)  # signature/expiry check (cheap, no DB)
     container.authentication_service.logout(payload.session_id)

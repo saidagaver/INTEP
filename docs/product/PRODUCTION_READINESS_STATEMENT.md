@@ -2,7 +2,10 @@
 
 **Product:** Intelligent National Traffic Enforcement Platform
 **Version:** 4.0.0
-**Status:** Stable Production Release
+**Status:** Production-Oriented Reference Implementation — not a deployed
+national production system. See "What Depends on the Target Production
+Environment" below for the boundary between what this repository
+delivers and what a specific deployment additionally requires.
 **Copyright:** (c) 2024-2026 Said Agaverdiyev. All Rights Reserved.
 
 This statement summarizes the platform's production readiness based

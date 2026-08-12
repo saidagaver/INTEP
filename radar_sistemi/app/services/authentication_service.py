@@ -96,8 +96,8 @@ class AuthenticationService:
         instead of an opaque `AttributeError`."""
         if self.authorization_service is None:
             raise RuntimeError(
-                f"{self.__class__.__name__}.authorization_service verilməyib — "
-                f"bu əməliyyat icazə yoxlaması tələb edir"
+                f"{self.__class__.__name__}.authorization_service is not set — "
+                f"this operation requires a permission check"
             )
         return self.authorization_service
 
@@ -129,7 +129,7 @@ class AuthenticationService:
         is_bootstrap = self.admin_repository.count() == 0
         if not is_bootstrap:
             if not actor_username:
-                raise PermissionDeniedException("(anonim — bootstrap artıq bağlıdır)", "CAN_MANAGE_USERS")
+                raise PermissionDeniedException("(anonymous — bootstrap is already closed)", "CAN_MANAGE_USERS")
             self._require_authorization_service().check_permission(actor_username, "CAN_MANAGE_USERS")
 
         validate_password_strength(password, username=username)
@@ -163,10 +163,10 @@ class AuthenticationService:
         if ip:
             if not self.login_rate_limiter.is_allowed(ip):
                 self.audit_service.log("system", f"{AuditLogType.SECURITY}.rate_limit_blocked",
-                                        f"ip={ip} bloklandı (login rate limit)", success=False)
+                                        f"ip={ip} blocked (login rate limit)", success=False)
                 auth_rate_limit_blocks_total.labels(scope="login_ip").inc()
                 raise RateLimitExceededException(
-                    f"{settings.login_rate_limit_window_minutes} dəqiqə sonra yenidən cəhd edin"
+                    f"Try again in {settings.login_rate_limit_window_minutes} minutes"
                 )
             self.login_rate_limiter.record(ip)
 
@@ -196,7 +196,7 @@ class AuthenticationService:
             auth_failed_logins_total.inc()
             if lock_until:
                 self.audit_service.log(username, f"{AuditLogType.SECURITY}.account_locked",
-                                        f"{new_attempts} uğursuz cəhddən sonra {lock_until}-dək bloklandı",
+                                        f"blocked until {lock_until} after {new_attempts} failed attempts",
                                         success=False)
                 self._notify_admin_of_lockout(username, lock_until)
             raise InvalidCredentialsException()
@@ -214,7 +214,7 @@ class AuthenticationService:
             self.admin_repository.rehash_password(username, new_hash, new_salt_bytes.hex(), DEFAULT_ITERATIONS)
             self.audit_service.log(
                 username, f"{AuditLogType.SECURITY}.password_hash_upgraded",
-                f"{admin.hash_iterations} -> {DEFAULT_ITERATIONS} təkrar (lazy rehash-on-login)",
+                f"{admin.hash_iterations} -> {DEFAULT_ITERATIONS} iterations (lazy rehash-on-login)",
             )
 
         if admin.password_expires_at and admin.password_expires_at < now_iso:
@@ -247,7 +247,7 @@ class AuthenticationService:
                 break
             self.admin_repository.revoke_session(oldest)
             self.audit_service.log(username, f"{AuditLogType.SECURITY}.session_limit_evicted",
-                                    f"session_id={oldest} (eyni-zamanlı sessiya limiti)")
+                                    f"session_id={oldest} (concurrent session limit)")
 
         session_id = new_session_id()
         access_token = create_access_token(session_id, username)
@@ -264,10 +264,10 @@ class AuthenticationService:
         ))
 
         set_actor(username)
-        self.audit_service.log(username, f"{AuditLogType.LOGIN}.success", "giriş uğurlu")
+        self.audit_service.log(username, f"{AuditLogType.LOGIN}.success", "login successful")
         if is_new_device:
             self.audit_service.log(username, f"{AuditLogType.SECURITY}.new_device",
-                                    f"yeni cihaz/IP-dən giriş: ip={ip} device={device}")
+                                    f"login from new device/IP: ip={ip} device={device}")
         if self.event_bus:
             self.event_bus.publish(ADMIN_LOGGED_IN, {"username": username, "ip": ip, "new_device": is_new_device})
 
@@ -280,8 +280,8 @@ class AuthenticationService:
         try:
             self.notification_service.send_with_retry(
                 "EMAIL", "security@az-radar.gov.az",
-                f"Hesab bloklandı: {username} ({lock_until}-dək)",
-                subject="Təhlükəsizlik xəbərdarlığı — hesab bloklandı",
+                f"Account locked: {username} (until {lock_until})",
+                subject="Security alert — account locked",
             )
         except Exception:
             pass  # a notification failure must NOT BREAK the authentication flow
@@ -295,9 +295,9 @@ class AuthenticationService:
         try:
             self.notification_service.send_with_retry(
                 "EMAIL", "security@az-radar.gov.az",
-                f"'{username}' üçün rotasiya olunmuş refresh token TƏKRAR istifadə edildi "
-                f"— bütün sessiyalar ehtiyat tədbiri kimi ləğv edildi. Mümkün token oğurluğu.",
-                subject="Təhlükəsizlik xəbərdarlığı — refresh token reuse aşkarlandı",
+                f"An already-rotated refresh token for '{username}' was REUSED "
+                f"— all sessions have been revoked as a precaution. Possible token theft.",
+                subject="Security alert — refresh token reuse detected",
             )
         except Exception:
             pass  # a notification failure must NOT BREAK the authentication flow
@@ -324,15 +324,15 @@ class AuthenticationService:
                 self.admin_repository.revoke_all_sessions_for_user(reused.username)
                 self.audit_service.log(
                     reused.username, f"{AuditLogType.SECURITY}.refresh_token_reuse_detected",
-                    f"session_id={reused.session_id} — BÜTÜN aktiv sessiyalar ehtiyat tədbiri "
-                    f"kimi ləğv edildi (artıq rotasiya olunmuş refresh token TƏKRAR istifadə edildi)",
+                    f"session_id={reused.session_id} — ALL active sessions were revoked "
+                    f"as a precaution (an already-rotated refresh token was REUSED)",
                     success=False,
                 )
                 self._notify_admin_of_refresh_token_reuse(reused.username)
-            raise InvalidSessionException("refresh token tapılmadı və ya ləğv edilib")
+            raise InvalidSessionException("refresh token not found or revoked")
         now_iso = now_azt().isoformat()
         if session.refresh_expires_at and session.refresh_expires_at < now_iso:
-            raise InvalidSessionException("refresh token vaxtı bitib")
+            raise InvalidSessionException("refresh token has expired")
 
         settings = get_settings()
         # Found via this implementation's OWN
@@ -368,7 +368,7 @@ class AuthenticationService:
         payload = verify_access_token(access_token)  # signature/expiry check
         session = self.admin_repository.get_session(payload.session_id)
         if session is None or session.revoked:
-            raise InvalidSessionException("sessiya ləğv edilib")
+            raise InvalidSessionException("session has been revoked")
 
         settings = get_settings()
         if session.last_activity_at:
@@ -380,7 +380,7 @@ class AuthenticationService:
                 self.admin_repository.revoke_session(session.session_id)
                 self.audit_service.log(session.username, f"{AuditLogType.SECURITY}.session_idle_timeout",
                                         f"session_id={session.session_id}")
-                raise InvalidSessionException("sessiya boşdayanma (idle) həddini keçib")
+                raise InvalidSessionException("session exceeded the idle timeout")
 
         self.admin_repository.touch_session_activity(session.session_id)
         return payload
@@ -395,9 +395,9 @@ class AuthenticationService:
         permission can revoke another user's session)."""
         session = self.admin_repository.get_session(target_session_id)
         self.admin_repository.revoke_session(target_session_id)
-        target = session.username if session else "naməlum"
+        target = session.username if session else "unknown"
         self.audit_service.log(actor_username, f"{AuditLogType.SECURITY}.admin_revoked_session",
-                                f"session_id={target_session_id} (istifadəçi: {target})")
+                                f"session_id={target_session_id} (user: {target})")
 
     # --- Password change (Policy + History) ---
     def change_password(self, actor_username: str, username: str, new_password: str) -> None:
@@ -429,7 +429,7 @@ class AuthenticationService:
         self.admin_repository.add_password_history(username, pw_hash, salt.hex(), DEFAULT_ITERATIONS)
         self.admin_repository.revoke_all_sessions_for_user(username)  # ALL sessions revoked on password change
         self.audit_service.log(actor_username, "PASSWORD_CHANGED",
-                                f"target={username}, parol dəyişdirildi, bütün sessiyalar ləğv edildi")
+                                f"target={username}, password changed, all sessions revoked")
 
     # --- MFA (TOTP) ---
     def enable_mfa(self, actor_username: str, username: str) -> str:
@@ -469,7 +469,7 @@ class AuthenticationService:
         code_hash = hash_token(code)
         self.admin_repository.create_otp_challenge(username, channel, code_hash, settings.otp_ttl_minutes)
         if self.notification_service:
-            self.notification_service.send_with_retry(channel, recipient, f"Təsdiq kodunuz: {code}")
+            self.notification_service.send_with_retry(channel, recipient, f"Your verification code: {code}")
         self.audit_service.log(username, f"{AuditLogType.SECURITY}.otp_sent", f"channel={channel}")
 
     def verify_otp_challenge(self, username: str, channel: str, code: str) -> bool:
