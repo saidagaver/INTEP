@@ -37,6 +37,13 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Run tests with coverage
+        # PYTHONPATH here activates tests/_ci_workarounds/sitecustomize.py,
+        # which works around an upstream PyO3/coverage.py bug affecting
+        # `cryptography` on Python <3.12 (see that file's docstring for
+        # details — pyca/cryptography#12080/#9016). Scoped to this step only
+        # so it can never affect ruff/mypy/docker/k8s-validation jobs.
+        env:
+          PYTHONPATH: tests/_ci_workarounds
         run: |
           pytest tests/ --cov=radar_sistemi.app --cov-report=term-missing --cov-report=xml -v
 

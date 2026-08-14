@@ -19,15 +19,20 @@ def test_metrics_reflect_real_http_traffic(client):
 
 def test_metrics_route_label_uses_template_not_raw_path(client, superadmin_token):
     """Kardinallıq partlaması qorunması: `/violations/{id}` LABEL olaraq
-    ŞABLON kimi görünməlidir, hər fərqli ID ÜÇÜN AYRI label YOX. (Label
-    dəyəri router-in ÖZ `.path`-idir — `/api/v1` mount prefiksi daxil deyil,
-    bu, FastAPI-nin `APIRoute.path`-inin necə işlədiyinin təbii nəticəsidir,
-    kardinallıq qarantiyasını POZMUR.)"""
+    ŞABLON kimi görünməlidir, hər fərqli ID ÜÇÜN AYRI label YOX. Label dəyəri
+    router-in ÖZ `.path`-idir — bunun `/api/v1` mount prefiksini daxil edib
+    etməməsi Starlette versiyasından asılıdır (0.49.x prefiksi daxil edir,
+    1.x etmir — `APIRoute.path`-in necə işlədiyinin dəyişən təbii
+    nəticəsidir), ona görə HƏR İKİ formanı qəbul edirik; qarantiya olunan
+    YEGANƏ şey RAW ID-nin heç vaxt ayrı label kimi görünməməsidir."""
     headers = {"Authorization": f"Bearer {superadmin_token}"}
     client.get("/api/v1/violations/1", headers=headers)
     client.get("/api/v1/violations/2", headers=headers)
     resp = client.get("/metrics")
     body = resp.text
-    assert 'path="/violations/{violation_id}"' in body
+    assert (
+        'path="/violations/{violation_id}"' in body
+        or 'path="/api/v1/violations/{violation_id}"' in body
+    )
     assert "/violations/1" not in body
     assert "/violations/2" not in body

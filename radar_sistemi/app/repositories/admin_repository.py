@@ -109,15 +109,20 @@ class AdminRepository(BaseRepository):
         was USED here because `ip`/`device` CAN BE `NULL` — in PostgreSQL,
         `IS` ONLY works with `NULL`/`TRUE`/`FALSE`/`DISTINCT FROM`, not with
         a free parameter (discovered via a `syntax error at or near
-        'testclient'` when tested against real Postgres). `IS NOT DISTINCT
-        FROM` is the standard SQL NULL-safe equality operator AND, per
-        SQLite's OWN documentation, carries EXACTLY THE SAME meaning as
-        `col IS ?` (SQLite recognizes it as an alternative spelling of
-        `IS`/`IS NOT`) — giving the SAME result on both backends."""
+        'testclient'` when tested against real Postgres). The standard SQL
+        `IS NOT DISTINCT FROM` operator would give the same NULL-safe
+        result on both backends, but SQLite only understands it from
+        3.39.0 (2022-06-22) onward — older SQLite versions (e.g. the one
+        bundled with the python.org / actions-python Python 3.9 builds)
+        raise `OperationalError: near "DISTINCT": syntax error`. The
+        `(col = ? OR (col IS NULL AND ? IS NULL))` form below is the
+        portable equivalent: works on every SQLite version and on
+        PostgreSQL, at the cost of passing each parameter twice."""
         row = self.db.execute(
             """SELECT 1 FROM LoginHistory WHERE username = ? AND success = 1
-               AND ip IS NOT DISTINCT FROM ? AND device IS NOT DISTINCT FROM ? LIMIT 1""",
-            (username, ip, device),
+               AND (ip = ? OR (ip IS NULL AND ? IS NULL))
+               AND (device = ? OR (device IS NULL AND ? IS NULL)) LIMIT 1""",
+            (username, ip, ip, device, device),
         ).fetchone()
         return row is None
 
