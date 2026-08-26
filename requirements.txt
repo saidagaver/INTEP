@@ -22,7 +22,7 @@ tzdata>=2025.1
 # ---------------------------------------------------------------------
 fastapi>=0.115
 uvicorn[standard]>=0.32
-pydantic>=2.9
+pydantic>=2.13.4
 
 # Prometheus scrape endpoint (see `core/metrics.py`,
 # `app/api/routers/metrics.py`) — the official, well-tested Prometheus
