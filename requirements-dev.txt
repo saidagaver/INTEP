@@ -11,7 +11,7 @@ httpx>=0.27
 
 # `k8s/*.yaml` syntax validation (see `.github/workflows/ci.yml`:
 # k8s-manifest-validation).
-pyyaml>=6.0
+pyyaml>=6.0.3
 
 # Static analysis (see pyproject.toml / .github/workflows/ci.yml)
 ruff>=0.7
