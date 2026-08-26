@@ -42,7 +42,7 @@ prometheus-client>=0.20
 # `PostgresDatabase.__init__()` fails immediately with
 # `ModuleNotFoundError`.
 # ---------------------------------------------------------------------
-psycopg2-binary>=2.9
+psycopg2-binary>=2.9.12
 
 # ---------------------------------------------------------------------
 # Recommended for a production deployment, but not yet wired into the
