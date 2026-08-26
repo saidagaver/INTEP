@@ -1,7 +1,6 @@
-# Intelligent National Traffic Enforcement Platform — Commercial Documentation
+# INTEP — Enterprise Traffic Enforcement Platform — Commercial Documentation
 
-This package is the buyer-facing documentation set for the Intelligent
-National Traffic Enforcement Platform. It is written for a technical
+This package is the buyer-facing documentation set for INTEP. It is written for a technical
 evaluator, a solution architect, or a procurement stakeholder at an
 organization considering deploying or licensing the platform.
 

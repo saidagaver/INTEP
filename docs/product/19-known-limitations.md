@@ -1,7 +1,7 @@
 # 19. Known Limitations
 
-This is the current, honest limitations register for the Intelligent
-National Traffic Enforcement Platform reference implementation.
+This is the current, honest limitations register for the INTEP
+reference implementation.
 Nothing in this document is a defect to be silently fixed before sale —
 these are deliberate scope boundaries of a software platform, most of
 which are standard integration points for any enterprise deployment.

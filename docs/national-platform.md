@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — National Platform Extensions
+# INTEP — Enterprise Traffic Enforcement Platform — Specification Traceability & Extensions
 
 This document maps which parts of the user-supplied "Extensions.docx" specification
 (7 VOLUMES, 65 sections) HAVE been implemented as code, and which parts have been

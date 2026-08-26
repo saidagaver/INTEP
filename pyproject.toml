@@ -1,10 +1,10 @@
 [project]
 name = "intelligent-national-traffic-enforcement-platform"
 version = "4.0.0"
-description = "Intelligent National Traffic Enforcement Platform — a centralized radar/camera traffic enforcement, evidence-integrity, and identity-governance platform."
+description = "INTEP — Enterprise Traffic Enforcement Platform — a centralized radar/camera traffic enforcement, evidence-integrity, and identity-governance platform."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "Proprietary / All Rights Reserved — Copyright (c) 2024-2026 Said Agaverdiyev. See LICENSE and docs/product/licensing/." }
+license = { text = "Proprietary / All Rights Reserved — Copyright (c) 2024-2026 Abidin Ağaverdiyev. See LICENSE and docs/product/licensing/." }
 
 [tool.ruff]
 # Static analysis configuration. `line-length` is intentionally 120 (not

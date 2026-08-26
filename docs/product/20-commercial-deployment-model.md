@@ -1,7 +1,6 @@
 # 20. Commercial Deployment Model
 
-This document describes, at a product level, how the Intelligent
-National Traffic Enforcement Platform is intended
+This document describes, at a product level, how INTEP is intended
 to be commercially delivered and deployed. For specific licensing
 structures and contractual terms, see [licensing/](licensing/README.md)
 (a template — not legal advice, and not a substitute for a negotiated

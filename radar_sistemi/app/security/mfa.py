@@ -32,7 +32,7 @@ def generate_totp_secret() -> str:
     return base64.b32encode(secrets.token_bytes(20)).decode("ascii")
 
 
-def get_provisioning_uri(secret: str, account_name: str, issuer: str = "Intelligent National Traffic Enforcement Platform") -> str:
+def get_provisioning_uri(secret: str, account_name: str, issuer: str = "INTEP") -> str:
     """An `otpauth://` URI — converting this into a QR code (e.g. with the
     `qrcode` package) is the job of the application (frontend) layer,
     this backend ONLY provides the URI. `issuer`/`account_name` are

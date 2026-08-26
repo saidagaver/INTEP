@@ -2,7 +2,7 @@
 
 ## Design Principle: Vendor Neutrality
 
-The Intelligent National Traffic Enforcement Platform does not assume a specific radar/camera hardware vendor, a
+INTEP does not assume a specific radar/camera hardware vendor, a
 specific government back-office system, or a specific external identity
 provider. Every external dependency is mediated through an explicit
 adapter or configuration point, so a deploying organization's specific

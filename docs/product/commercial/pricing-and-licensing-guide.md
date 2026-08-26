@@ -1,83 +1,79 @@
-# Pricing and Licensing Guide
+# INTEP — Pricing and Licensing Guide
 
-This document provides indicative pricing to support sales
-conversations and negotiation planning. **It is not a price list, a
-quote, or a contractual offer.** Every figure is a recommended
-starting range based on comparable component/technology-licensing
-deals in the ITS and security-software space, informed by the
-[due-diligence package](../due-diligence/README.md)'s assessment of
-this platform's current commercial maturity. Actual pricing for any
-specific deal depends on deployment scale, exclusivity, support tier,
-and negotiated terms, and must be set by the platform's commercial
-owner — see [`licensing/README.md`](../licensing/README.md) for the
-legal-structure template these prices would be attached to.
+## Commercial Technology License
 
-## Why Component Pricing Leads This Guide
+INTEP is offered as an enterprise software technology and IP asset.
 
-The [Product Portfolio](../due-diligence/04-product-portfolio.md)
-analysis concluded that selling the full platform first is the
-slowest path to revenue. This guide is structured the same way: **lead
-with component/module pricing**, and treat the full-platform price as
-the eventual larger deal a proven track record makes credible — not
-the opening offer.
+### Current Commercial Offer
 
-## Component / Module Licensing
+**USD 80,000 one-time perpetual enterprise technology license**
 
-| Product | One-Time License | Annual License | Notes |
-|---|---|---|---|
-| Device Integration Hub (Canonical Data Model + Adapters) | $50,000 – $150,000 | $40,000 – $120,000/yr | Priced by number of device types/integrations covered. |
-| Evidence Integrity & Chain-of-Custody Engine | $100,000 – $300,000 | $60,000 – $200,000/yr | Higher end applies once HSM/KMS-integrated; see [Known Limitations](../19-known-limitations.md). |
-| AI/CV Human-Review Governance Workflow | $60,000 – $180,000 | $50,000 – $150,000/yr | Positioned to compliance/legal buyers as much as engineering. |
-| Identity & Access Governance Module | $30,000 – $80,000 | $30,000 – $100,000/yr | Priced below general-purpose IAM incumbents; positioned as a vertical complement, not a replacement. |
-| Traffic Violation Rules / Fine Calculation Engine | $20,000 – $60,000 | $30,000 – $90,000/yr | Best suited to new deployments without an incumbent fine-calculation system. |
+The license provides commercial use of the INTEP technology package according to the applicable commercial license agreement.
 
-## Full-Platform Licensing
+## License Holder
 
-| Structure | Indicative Range | Typical Buyer |
-|---|---|---|
-| Perpetual License (single deployment) | $250,000 – $600,000 | A national/regional traffic authority or integrator standing up a new program. |
-| Annual Enterprise License | $150,000 – $400,000/yr | Includes updates and a defined support tier (see below). |
-| Deployment-Scoped License (per additional environment/region) | 30–50% of base license | For multi-region rollouts beyond the first deployment. |
-| OEM License (single vertical, co-exclusive) | $200,000 – $600,000 one-time + royalty, or $150,000 – $400,000/yr | A hardware vendor licensing the platform (or a module) to differentiate their own product line. |
-| SDK License (Device Integration Hub, per integrator org) | $10,000 – $40,000/yr | Lower-friction, broader-distribution motion for systems integrators. |
+**Abidin Ağaverdiyev**
 
-Figures assume the platform substantially as it stands today (see
-[Final Due-Diligence Report](../due-diligence/05-final-due-diligence-report.md)
-for the maturity basis). A completed HSM/KMS integration, an
-independent penetration test, and/or a live reference deployment each
-independently justify pricing toward the top of these ranges or above
-them.
+## Included Technology
 
-## Support and Maintenance
+The commercial technology package may include the existing INTEP software components, including:
 
-| Tier | Price | Response Time (indicative) | Scope |
-|---|---|---|---|
-| Standard | 18% of license fee/year | 2 business days | Bug fixes, security patches, minor version updates. |
-| Premium | 22% of license fee/year | 4 business hours | Standard scope, plus named technical contact and quarterly review. |
-| Custom / Government SLA | Negotiated | Negotiated | For deployments requiring specific incident-response or regulatory SLAs. |
+- Backend application
+- Traffic-enforcement processing components
+- Evidence management
+- Evidence integrity mechanisms
+- Authentication and authorization
+- Audit capabilities
+- Database architecture
+- API infrastructure
+- AI-assisted workflow components
+- Deployment materials
+- Automated tests
+- Technical documentation
 
-## Professional Services / Consulting
+The exact licensed scope is defined by the executed commercial agreement.
 
-| Engagement | Price |
-|---|---|
-| Time-and-materials consulting | $150 – $300/hour, scaled by seniority/specialization (security-integration work priced at the upper end) |
-| Country-profile / jurisdiction addition (fixed scope) | $20,000 – $60,000 |
-| Device-adapter development for a specific vendor's hardware (fixed scope) | $15,000 – $50,000 per device line |
-| Full customer deployment engagement (fixed scope, includes infra setup + acceptance testing) | $50,000 – $200,000, scale-dependent |
+## Not Automatically Included
 
-## Recommended Licensing Structures by Buyer Type
+The USD 80,000 license does not automatically include unlimited:
 
-| Buyer Profile | Recommended Structure |
-|---|---|
-| Hardware/camera/radar vendor (Jenoptik, Vitronic, Axis, etc.) | Module OEM license, co-exclusive within their product category |
-| ITS systems integrator bidding on a government program (Kapsch, Yunex, SWARCO, Q-Free) | Module license as a bid sub-component, or a revenue-share tied to the prime contract |
-| Violation-processing / BPO operator (Conduent-profile) | Evidence Integrity + AI Governance module license, or an IP-acquisition conversation for those modules specifically |
-| National/regional traffic authority (direct) | Full-platform Annual Enterprise License, delivered through or alongside a systems-integrator partner |
-| Smaller regional integrator entering the enforcement market | Full-platform OEM/white-label license |
+- Custom development
+- Customer-specific integrations
+- Hardware integration
+- Production deployment services
+- HSM/KMS infrastructure
+- Support and maintenance
+- Training
+- Exclusivity
+- Full intellectual-property assignment
 
-## What Is Explicitly Not Priced Here
+These items can be separately negotiated and scoped.
 
-Jurisdiction-specific legal terms, liability caps, indemnification, and
-governing law are negotiated contract terms, not pricing — see
-[`licensing/README.md`](../licensing/README.md). This guide covers
-commercial pricing structure only.
+## Intellectual Property
+
+The perpetual license does not automatically transfer ownership of all intellectual property.
+
+Any assignment of intellectual property, exclusivity, source-code escrow, or other special rights must be explicitly defined in a separate written agreement.
+
+## Customer-Specific Work
+
+Customer-specific integration and deployment requirements may include:
+
+- Radar and camera adapters
+- External identity providers
+- Customer databases
+- Customer networks
+- HSM/KMS integration
+- Monitoring
+- Infrastructure deployment
+- Custom workflows
+- Customer-specific reporting
+- External system integration
+
+Such work may be separately scoped and priced.
+
+## Commercial Discussion
+
+The current reference offer is intentionally structured as a straightforward entry point for technical and commercial evaluation.
+
+Final commercial terms depend on the customer's required scope and licensing requirements.

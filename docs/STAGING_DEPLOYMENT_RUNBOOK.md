@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Remote PostgreSQL Staging Deployment Runbook
+# INTEP — Enterprise Traffic Enforcement Platform — Remote PostgreSQL Staging Deployment Runbook
 
 This is an operational runbook for deploying the Platform to a **real,
 remote PostgreSQL staging environment** — a separate remote host/cluster

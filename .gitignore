@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — repository hygiene.
+# INTEP — Enterprise Traffic Enforcement Platform — repository hygiene.
 # Secrets, credentials, and private key material must never be committed.
 
 # ---------------------------------------------------------------------

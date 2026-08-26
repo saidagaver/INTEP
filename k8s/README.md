@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Kubernetes manifests
+# INTEP — Enterprise Traffic Enforcement Platform — Kubernetes manifests
 
 Production-hardening pass, Phase 10 (HA / horizontal scaling). Plain
 Kubernetes YAML + a `kustomization.yaml` (no Helm — the manifest set is

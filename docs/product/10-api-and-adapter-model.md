@@ -35,7 +35,7 @@ registered API clients with scoped permissions (e.g. `read:violations`).
 A client secret is generated and shown exactly once at registration
 time; only its hash is persisted. This is the mechanism intended for a
 government back-office system, a reporting dashboard, or another
-internal system to consume the Intelligent National Traffic Enforcement Platform's API without impersonating a human
+internal system to consume INTEP's API without impersonating a human
 administrator account.
 
 ## Versioning Policy

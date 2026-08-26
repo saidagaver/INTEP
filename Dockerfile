@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — production-oriented
+# INTEP — Enterprise Traffic Enforcement Platform — production-oriented
 # image.
 #
 # This is a multi-stage build: the `builder` stage installs dependencies,

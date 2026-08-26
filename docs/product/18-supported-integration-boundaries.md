@@ -1,7 +1,6 @@
 # 18. Supported Integration Boundaries
 
-This document lists the concrete technical interfaces the Intelligent
-National Traffic Enforcement Platform exposes
+This document lists the concrete technical interfaces INTEP exposes
 for each external integration point named in
 [17-customer-integration-responsibilities.md](17-customer-integration-responsibilities.md) —
 i.e. exactly where a deploying organization's own system, hardware, or

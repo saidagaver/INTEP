@@ -1,6 +1,6 @@
 """
-app/api/app.py — FastAPI application factory for the Intelligent
-National Traffic Enforcement Platform HTTP API.
+app/api/app.py — FastAPI application factory for the INTEP
+HTTP API.
 
 The dependency-injection container (`build_container()`) is constructed
 exactly once per process lifetime (`lifespan`) — the composition root
@@ -53,9 +53,9 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     the environment (`get_settings()`) — the normal production/development
     path."""
     app = FastAPI(
-        title="Intelligent National Traffic Enforcement Platform API",
+        title="INTEP — Enterprise Traffic Enforcement Platform API",
         description=(
-            "HTTP API for the Intelligent National Traffic Enforcement Platform — "
+            "HTTP API for INTEP — Enterprise Traffic Enforcement Platform — "
             "radar/camera event ingestion, violation processing, evidence "
             "integrity, identity and access management, and operational "
             "reporting. See /health/live and /health/ready for liveness and "

@@ -25,7 +25,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Intelligent National Traffic Enforcement Platform migration tool")
+    parser = argparse.ArgumentParser(description="INTEP — Enterprise Traffic Enforcement Platform migration tool")
     parser.add_argument("--status", action="store_true", help="Show applied migrations")
     args = parser.parse_args()
 

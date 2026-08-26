@@ -1,4 +1,4 @@
-# k8s/deployment-app.yaml — Intelligent National Traffic Enforcement
+# k8s/deployment-app.yaml — INTEP — Enterprise Traffic Enforcement
 # Platform HTTP API (FastAPI/uvicorn), horizontally scalable. Requires
 # RADAR_DB_BACKEND=postgres (set in configmap.yaml) — see k8s/README.md for
 # why SQLite cannot back more than one replica.

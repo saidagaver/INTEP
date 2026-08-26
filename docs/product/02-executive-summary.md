@@ -17,7 +17,7 @@ identity/access requirements in mind.
 
 ## The Solution
 
-The Intelligent National Traffic Enforcement Platform is a vendor-neutral backend platform that sits between the
+INTEP is a vendor-neutral backend platform that sits between the
 device layer (radars, cameras) and the enforcement/legal process. It:
 
 - Normalizes events from different device vendors into a single

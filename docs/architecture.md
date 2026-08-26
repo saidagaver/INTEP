@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Backend Architecture (Phase 2)
+# INTEP — Enterprise Traffic Enforcement Platform — Backend Architecture (Phase 2)
 
 This document explains how the requirements set out in the "Phase 2 – Full
 Refactoring of the Backend Architecture" specification have been

@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform Licensing Documentation (Template)
+# INTEP — Enterprise Traffic Enforcement Platform — Licensing Documentation (Template)
 
 **This document is not legal advice.** It is a structural template
 describing the commercial and licensing dimensions typically relevant
@@ -106,7 +106,7 @@ does not support.
 
 ## Next Step
 
-The licensor is Said Agaverdiyev, under a Proprietary / All Rights
+The licensor is Abidin Ağaverdiyev, under a Proprietary / All Rights
 Reserved license model (see [`LICENSE`](../../../LICENSE)). The
 remaining items — `[governing jurisdiction]`, `[pricing]`, and
 `[specific structure selected]` — must still be filled in by the actual

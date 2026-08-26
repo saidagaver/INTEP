@@ -1,5 +1,5 @@
-# k8s/configmap.yaml — non-secret runtime configuration for the
-# Intelligent National Traffic Enforcement Platform.
+# k8s/configmap.yaml — non-secret runtime configuration for
+# INTEP — Enterprise Traffic Enforcement Platform.
 #
 # IMPORTANT (horizontal-scaling constraint, see k8s/README.md and
 # docs/postgres-migration.md): the `app`/`worker` Deployments in this

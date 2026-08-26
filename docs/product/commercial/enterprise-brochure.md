@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Enterprise Brochure
+# INTEP — Enterprise Traffic Enforcement Platform — Brochure
 
 ## Evidence That Holds Up. Devices That Don't Lock You In. AI You Can Govern.
 

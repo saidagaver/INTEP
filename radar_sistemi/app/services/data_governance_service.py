@@ -35,7 +35,7 @@ class DataGovernanceService:
                 "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' "
                 "ORDER BY name"
             ).fetchall()
-            lines = ["# Intelligent National Traffic Enforcement Platform — Data Dictionary (auto-generated)\n"]
+            lines = ["# INTEP — Enterprise Traffic Enforcement Platform — Data Dictionary (auto-generated)\n"]
             for (table_name,) in tables:
                 lines.append(f"## {table_name}\n")
                 lines.append("| Column | Type | NOT NULL | Default | PK |")

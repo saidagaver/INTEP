@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — PostgreSQL Migration Guide
+# INTEP — Enterprise Traffic Enforcement Platform — PostgreSQL Migration Guide
 
 **Status: validated.** The PostgreSQL backend has been run against a
 real, containerized PostgreSQL 16.14 server via

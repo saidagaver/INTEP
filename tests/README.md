@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Test suite structure
+# INTEP — Enterprise Traffic Enforcement Platform — Test suite structure
 
 The test suite is organized into six purpose-named directories:
 

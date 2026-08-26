@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Security Architecture (Phase 3)
+# INTEP — Enterprise Traffic Enforcement Platform — Security Architecture (Phase 3)
 
 This document explains how the "Phase 3 – Building the Security Architecture"
 requirements document has been implemented AND how it aligns with

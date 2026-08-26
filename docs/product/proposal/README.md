@@ -1,7 +1,6 @@
-# Intelligent National Traffic Enforcement Platform Technical Proposal (Template)
+# INTEP — Enterprise Traffic Enforcement Platform — Technical Proposal (Template)
 
-This document is a technical-proposal template for the Intelligent
-National Traffic Enforcement Platform, structured for adaptation into a response
+This document is a technical-proposal template for INTEP, structured for adaptation into a response
 to a specific customer's RFP/RFI. Each section below summarizes the
 relevant content and points to the detailed source document in
 [`docs/product/`](../README.md) — a proposal author should expand each

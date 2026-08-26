@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform Company Presentation — Content Outline
+# INTEP — Enterprise Traffic Enforcement Platform — Company Presentation — Content Outline
 
 A slide-by-slide content structure for a company-facing presentation
 (e.g. to a prospective buyer's executive or technical evaluation

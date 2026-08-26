@@ -5,7 +5,7 @@ linked throughout — this file intentionally does not duplicate them.**
 
 ## 1. What INTEP Is
 
-The Intelligent National Traffic Enforcement Platform (INTEP) is a
+INTEP — Enterprise Traffic Enforcement Platform is a
 **vendor-neutral, country-adaptable software reference implementation**
 for radar- and camera-based traffic violation detection, enforcement
 workflow, evidence integrity, and regulatory audit. It is a backend

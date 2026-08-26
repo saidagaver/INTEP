@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform Product Demonstration Package
+# INTEP — Enterprise Traffic Enforcement Platform — Product Demonstration Package
 
 This package walks through the Platform's end-to-end workflow, using the platform's own reference demo
 script (`main.py`) as the source of truth. Every step below corresponds

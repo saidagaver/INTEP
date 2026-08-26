@@ -1,6 +1,6 @@
 name: CI
 
-# Continuous integration for the Intelligent National Traffic Enforcement
+# Continuous integration for INTEP — Enterprise Traffic Enforcement
 # Platform. This workflow runs on every PR/push: (1) the full pytest suite
 # (see `tests/` — unit/integration/security/concurrency/performance/e2e
 # structure, see `tests/README.md`) with coverage, (2) `ruff` static

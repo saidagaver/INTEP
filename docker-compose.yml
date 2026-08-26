@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — local
+# INTEP — Enterprise Traffic Enforcement Platform — local
 # development/staging composition.
 #
 # This composition is for LOCAL DEVELOPMENT/DEMO use (FastAPI + SQLite +

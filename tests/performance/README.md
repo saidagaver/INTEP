@@ -1,4 +1,4 @@
-# Intelligent National Traffic Enforcement Platform — Performance / Load Testing
+# INTEP — Enterprise Traffic Enforcement Platform — Performance / Load Testing
 
 ## What this is
 

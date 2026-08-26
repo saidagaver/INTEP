@@ -1,7 +1,6 @@
 # Competitive Analysis
 
-This analysis positions the Intelligent National Traffic Enforcement
-Platform against the incumbent ITS/enforcement vendors most likely to
+This analysis positions INTEP against the incumbent ITS/enforcement vendors most likely to
 be evaluated alongside it, or to be a licensing partner for it (see
 [Buyer Analysis](../due-diligence/03-buyer-analysis.md) for the
 company-by-company purchase-probability assessment). Competitor

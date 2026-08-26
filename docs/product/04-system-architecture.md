@@ -6,7 +6,7 @@ the architecture for a technical evaluator.
 
 ## Architectural Style
 
-The Intelligent National Traffic Enforcement Platform follows Clean Architecture principles: business rules are
+INTEP follows Clean Architecture principles: business rules are
 isolated from frameworks and infrastructure, dependencies point inward,
 and every dependency is injected through a single composition root
 (`radar_sistemi/app/composition_root.py`) rather than constructed ad hoc.

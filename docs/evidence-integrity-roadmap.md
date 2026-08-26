@@ -1,6 +1,6 @@
 # Evidence Integrity — Production Roadmap
 
-**Intelligent National Traffic Enforcement Platform.** **Status:**
+**INTEP — Enterprise Traffic Enforcement Platform.** **Status:**
 reference document. The HMAC placeholder
 described in the original version of this document has been replaced
 with real asymmetric (RSA-PSS+SHA256) signing — see §1/§2 below for what

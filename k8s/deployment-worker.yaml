@@ -1,4 +1,4 @@
-# k8s/deployment-worker.yaml — Intelligent National Traffic Enforcement
+# k8s/deployment-worker.yaml — INTEP — Enterprise Traffic Enforcement
 # Platform background workers (archive/image processing/etc., see
 # radar_sistemi/app/workers/). Horizontally scalable because jobs are
 # claimed from the durable, DB-backed WorkerJob queue

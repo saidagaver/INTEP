@@ -1,26 +1,47 @@
-# One-Page Sales Sheet
+# INTEP — Enterprise Traffic Enforcement Platform
 
-## Intelligent National Traffic Enforcement Platform
+## Enterprise Traffic-Enforcement Software Technology
 
-**Vendor-neutral backend for defensible, AI-governed traffic
-enforcement.**
+INTEP is an enterprise software platform designed to process traffic-enforcement events, manage digital evidence, integrate radar and camera infrastructure, support AI-assisted workflows, and provide security, auditability, and operational governance.
 
-| | |
-|---|---|
-| **For** | Traffic authorities, ITS systems integrators, enforcement hardware vendors, violation-processing operators |
-| **Problem** | Multi-vendor device fleets, weak evidentiary integrity, ungoverned AI-assisted detection |
-| **Core capabilities** | Vendor-neutral device integration · Cryptographically signed, hash-chained, DB-immutable evidence · Structural human-in-the-loop AI governance · RBAC + ABAC + JIT + break-glass access control · Dual SQLite/PostgreSQL backend, Kubernetes-ready |
-| **Proof, not promises** | 347 automated tests (independently reproducible), 0 `mypy` errors across 135 files, 0 `ruff` findings, real PostgreSQL 16.14 integration validation |
-| **Not included** | Physical radar/camera hardware, a bundled AI/CV model, HSM/KMS key custody (roadmap item), compliance certification (roadmap item), a production reference deployment (roadmap item) |
-| **Delivery** | Component license, full-platform Enterprise/Perpetual license, OEM/white-label, or SDK license |
-| **Starting price** | Component licenses from $30,000; full-platform from $150,000/yr — see [Pricing and Licensing Guide](pricing-and-licensing-guide.md) |
-| **Evaluate today** | Local install, no external services, under one minute — see [Demo Package](../demo/README.md) |
+### Core Capabilities
 
-**One sentence:** the layer between your radar/camera fleet and a
-legally defensible enforcement outcome — vendor-neutral, cryptographically
-verifiable, and built so AI never makes the final call alone.
+- Traffic event processing
+- Radar and camera integration
+- License-plate and vehicle data processing
+- Digital evidence management
+- Cryptographic evidence integrity
+- AI-assisted enforcement workflows
+- Role-based access control
+- Audit logging
+- Enterprise APIs
+- Database and deployment infrastructure
+- Modular integration architecture
 
-**Learn more:** [Executive Summary](../02-executive-summary.md) ·
-[Technical Whitepaper](technical-whitepaper.md) ·
-[Known Limitations](../19-known-limitations.md) (read this too — it's
-short, and it's honest)
+### Why INTEP
+
+INTEP provides a software foundation that can be adapted to customer-specific enforcement environments without requiring dependence on a single hardware vendor.
+
+It is designed to reduce the complexity of building an enterprise traffic-enforcement software stack from the ground up.
+
+### Commercial Offer
+
+**USD 80,000 — One-Time Perpetual Enterprise Technology License**
+
+The license covers the INTEP technology package according to the applicable commercial license agreement.
+
+Customer-specific integration, customization, deployment, hardware integration, HSM/KMS integration, support, maintenance, and exclusivity may be scoped separately.
+
+### License Holder
+
+**Abidin Ağaverdiyev**
+
+### Important
+
+INTEP is a software technology platform and is not itself physical radar or camera hardware.
+
+The current repository represents a commercial technology reference implementation rather than a completed customer production deployment.
+
+### Next Step
+
+Technical evaluation and commercial discussion can be conducted based on the customer's required deployment environment, integration requirements, and licensing scope.

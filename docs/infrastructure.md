@@ -1,4 +1,4 @@
-# Infrastructure Recommendations — Intelligent National Traffic Enforcement Platform
+# Infrastructure Recommendations — INTEP
 
 > This document replaces the infrastructure recommendations that were previously
 > given as a comment block at the end of the single-file prototype. The figures

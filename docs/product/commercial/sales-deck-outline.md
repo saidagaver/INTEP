@@ -5,7 +5,7 @@ Designed for 12–15 slides, 20 minutes of content plus discussion. Pull
 supporting detail from the linked documents rather than duplicating it
 on the slide.
 
-1. **Title** — Intelligent National Traffic Enforcement Platform:
+1. **Title** — INTEP — Enterprise Traffic Enforcement Platform:
    evidence that holds up, devices that don't lock you in, AI you can
    govern.
 2. **The Problem** — three compounding failures: vendor lock-in at

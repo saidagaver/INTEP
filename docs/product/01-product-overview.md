@@ -1,6 +1,6 @@
 # 1. Product Overview
 
-## What the Intelligent National Traffic Enforcement Platform Is
+## What INTEP Is
 
 The Platform is a backend software
 platform for centralized, evidence-grade traffic violation detection,

@@ -5,7 +5,7 @@ For the SQLite → PostgreSQL migration procedure, see
 
 ## Dual Backend Design — Implemented, Validated
 
-The Intelligent National Traffic Enforcement Platform implements two interchangeable database backends behind a
+INTEP implements two interchangeable database backends behind a
 shared `DatabaseLike` interface:
 
 - **SQLite** (`core/database.py`) — the default backend. Suited to

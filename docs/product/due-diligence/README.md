@@ -2,7 +2,7 @@
 
 This package is written for a technical due-diligence reviewer, an
 acquiring company's engineering leadership, or an investment committee
-evaluating the Intelligent National Traffic Enforcement Platform as a
+evaluating INTEP as a
 commercial asset — either as a whole-platform acquisition, a
 component/technology licensing deal, or an OEM partnership.
 
